@@ -1,0 +1,156 @@
+# formal/run.sh — 2026-11-30T21:05:56Z, Proverif 2.05. Cryptographic protocol verifier
+# host: Linux 6.8.0-137-generic x86_64, 16 CPU; per-process limits: 6000000 KB of memory, 3600 s; 3 in parallel
+
+== pairing_v1.pv  (exit 0, 250 s)
+   [ok] expected false · got false · not event(A_Activated(h_2,t_2,ia,ib,sk_3)) is false.
+   [ok] expected false · got false · not event(B_Activated(h_2,t_2,ia,ib,sk_3)) is false.
+   [ok] expected true  · got true  · event(B_CodeOK(h_2,t_2)) ==> event(A_ShowSAS(t_2,code_2)) is true.
+   [ok] expected true  · got true  · inj-event(A_Activated(h_2,t_2,ia,ib,sk_3)) ==> inj-event(B_SentInit(h_2,t_2,ia,ib,sk_3)) is true.
+   [ok] expected true  · got true  · inj-event(B_Activated(h_2,t_2,ia,ib,sk_3)) ==> inj-event(A_Activated(h_2,t_2,ia,ib,sk_3)) is true.
+   [ok] expected true  · got true  · event(A_Activated(h_2,t_2,ia,ib,sk_3)) ==> event(B_CodeOK(h_2,t_2)) && event(OwnerA_Confirm(h_2,t_2)) is true.
+   [ok] expected true  · got true  · event(B_Activated(h_2,t_2,ia,ib,sk_3)) ==> event(B_CodeOK(h_2,t_2)) && event(OwnerA_Confirm(h_2,t_2)) is true.
+   [ok] expected false · got false · event(A_PeerCodeEntered(t_2)) ==> event(B_CodeOK(h_2,t_2)) is false.
+   [ok] expected true  · got true  · not (event(A_Activated(h_2,t_2,ia,ib,sk_3)) && attacker_p1(sk_3)) is true.
+   [ok] expected true  · got true  · not (event(B_Activated(h_2,t_2,ia,ib,sk_3)) && attacker_p1(sk_3)) is true.
+   [ok] expected true  · got true  · not event(A_Activated(hdr(V1,SUITE_LEGACY,KX_PQ),t_2,ia,ib,sk_3)) is true.
+   result: matches expectations
+
+== psk.pv  (exit 0, 30 s)
+   [ok] expected false · got false · not event(A_Activated(h_2,t_2,ia,ib,sk_3)) is false.
+   [ok] expected true  · got true  · event(A_PskOk(ea_3,eb_3,x_2,b)) ==> event(B_SentJoin(ea_3,eb_3,x_2,b)) is true.
+   [ok] expected true  · got true  · event(A_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) ==> event(B_Reveal(h_2,t_2)) is true.
+   [ok] expected true  · got true  · event(B_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) ==> event(A_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) is true.
+   [ok] expected true  · got true  · not (event(A_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) && attacker_p1(ka_2)) is true.
+   [ok] expected true  · got true  · not (event(A_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) && attacker_p1(kb_2)) is true.
+   [ok] expected true  · got true  · not (event(A_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) && attacker_p1(lid)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) && attacker_p1(ka_2)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) && attacker_p1(kb_2)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) && attacker_p1(lid)) is true.
+   [ok] expected true  · got true  · event(A_PeerCodeEntered(t_2)) ==> event(B_CodeOK(h_2,t_2)) is true.
+   result: matches expectations
+
+== tls.pv  (exit 0, 418 s)
+   [ok] expected false · got false · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2))) is false.
+   [ok] expected true  · got true  · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(x_2)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(ka_2)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(kb_2)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(lid)) is true.
+   result: matches expectations
+
+== e2e_pq.pv  (exit 0, 103 s)
+   [ok] expected false · got false · not event(A_Activated(h_2,t_2,ia,ib,sk_3)) is false.
+   [ok] expected false · got false · not event(B_Activated(h_2,t_2,ia,ib,sk_3)) is false.
+   [ok] expected true  · got true  · not (event(A_Activated(h_2,t_2,ia,ib,sk_3)) && attacker_p1(sk_3)) is true.
+   [ok] expected true  · got true  · not (event(B_Activated(h_2,t_2,ia,ib,sk_3)) && attacker_p1(sk_3)) is true.
+   result: matches expectations
+
+== replay.pv  (exit 0, 1 s)
+   [ok] expected true  · got true  · inj-event(A_PskOk(ea_2,eb_2,x_2,b)) ==> inj-event(B_SentJoin(ea_2,eb_2,x_2,b)) is true.
+   result: matches expectations
+
+== replay_tnull.pv  (exit 0, 12 s)
+   [ok] expected false · got false · inj-event(A_PskOk(ea_3,eb_3,x_2,b)) ==> inj-event(B_SentJoin(ea_3,eb_3,x_2,b)) is false.
+   [ok] expected true  · got true  · event(A_PskOk(ea_3,eb_3,x_2,b)) ==> event(B_SentJoin(ea_3,eb_3,x_2,b)) is true.
+   [ok] expected true  · got true  · event(A_KC(ea_3,eb_3,x_2,h_2,t_2,ka_2,kb_2,lid)) ==> event(B_Reveal(h_2,t_2)) is true.
+   result: matches expectations
+
+== button_single.pv  (exit 0, 28 s)
+   [ok] expected true  · got true  · event(A_Activated(h_2,t_2,ia,ib,sk_3)) ==> event(B_CodeOK(h_2,t_2)) && event(OwnerA_Confirm(h_2,t_2)) is true.
+   [ok] expected true  · got true  · event(B_Activated(h_2,t_2,ia,ib,sk_3)) ==> event(B_CodeOK(h_2,t_2)) && event(OwnerA_Confirm(h_2,t_2)) is true.
+   result: matches expectations
+
+== neg_nocommit.pv  (exit 0, 0 s)
+   [ok] expected false · got false · event(B_CodeOK(h_2,t_2)) ==> event(A_ShowSAS(t_2,code_2)) is false.
+   [ok] expected false · got false · event(OwnerA_Confirm(h_2,t_2)) ==> event(B_CodeOK(h_2,t_2)) is false.
+   result: matches expectations
+
+== neg_nocheck.pv  (exit 0, 1 s)
+   [ok] expected false · got false · event(B_CodeOK(h_2,t_2)) ==> event(A_ShowSAS(t_2,code_2)) is false.
+   [ok] expected false · got false · event(OwnerA_Confirm(h_2,t_2)) ==> event(B_CodeOK(h_2,t_2)) is false.
+   result: matches expectations
+
+== neg_autoconfirm.pv  (exit 0, 43 s)
+   [ok] expected false · got false · event(A_Activated(h_2,t_2,ia,ib,sk_3)) ==> event(B_CodeOK(h_2,t_2)) is false.
+   [ok] expected false · got false · inj-event(A_Activated(h_2,t_2,ia,ib,sk_3)) ==> inj-event(B_SentInit(h_2,t_2,ia,ib,sk_3)) is false.
+   result: matches expectations
+
+== neg_nocode.pv  (exit 0, 96 s)
+   [ok] expected false · got false · event(A_Activated(h_2,t_2,ia,ib,sk_3)) ==> event(B_CodeOK(h_2,t_2)) is false.
+   result: matches expectations
+
+== neg_nohdr.pv  (exit 0, 53 s)
+   [ok] expected false · got false · not event(A_Activated(hdr(V1,SUITE_LEGACY,KX_PQ),t_2,ia,ib,sk_3)) is false.
+   result: matches expectations
+
+== neg_nopin.pv  (exit 0, 296 s)
+   [ok] expected false · got false · not (event(B_Activated(h_2,t_2,ia,ib,sk_3)) && attacker_p1(sk_3)) is false.
+   [ok] expected false · got false · event(B_Activated(h_2,t_2,ia,ib,sk_3)) ==> event(OwnerA_Confirm(h_2,t_2)) is false.
+   result: matches expectations
+
+== neg_v0mac.pv  (exit 0, 4 s)
+   [ok] expected false · got false · event(A_PskOk(ea_3,eb_3,x_2,b)) ==> event(B_SentJoin(ea_3,eb_3,x_2,b)) is false.
+   result: matches expectations
+
+== neg_classic_tls.pv  (exit 0, 77 s)
+   [ok] expected false · got false · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(x_2)) is false.
+   [ok] expected false · got false · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(ka_2)) is false.
+   [ok] expected false · got false · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(lid)) is false.
+   result: matches expectations
+
+== pairing_v2.pv  (exit 0, 297 s)
+   [ok] expected false · got false · not event(A_Activated(hdr(V2,SUITE1,KX_PQ),t_3,ia,ib,sk_12)) is false.
+   [ok] expected false · got false · not event(B_Activated(hdr(V2,SUITE1,KX_PQ),t_3,ia,ib,sk_12)) is false.
+   [ok] expected true  · got true  · inj-event(A_Activated(h_3,t_3,ia,ib,sk_12)) ==> inj-event(B_SentInit(h_3,t_3,ia,ib,sk_12)) is true.
+   [ok] expected true  · got true  · inj-event(B_Activated(h_3,t_3,ia,ib,sk_12)) ==> inj-event(A_Activated(h_3,t_3,ia,ib,sk_12)) is true.
+   [ok] expected true  · got true  · event(A_ProceedOK(h_3,t_3)) ==> event(B_Proceed(h_3,t_3)) is true.
+   [ok] expected true  · got true  · event(A_PeerCodeEntered(t_3)) ==> event(B_CodeOK(h_3,t_3)) is true.
+   [ok] expected true  · got true  · event(A_PskOk(ea_4,eb_5,x_3,b)) ==> event(B_SentJoin(ea_4,eb_5,x_3,b)) is true.
+   [ok] expected true  · got true  · not (event(A_KC(ea_4,eb_5,x_3,h_3,t_3,ka_3,kb_3,lid)) && attacker_p1(ka_3)) is true.
+   [ok] expected true  · got true  · not (event(A_KC(ea_4,eb_5,x_3,h_3,t_3,ka_3,kb_3,lid)) && attacker_p1(kb_3)) is true.
+   [ok] expected true  · got true  · not (event(A_KC(ea_4,eb_5,x_3,h_3,t_3,ka_3,kb_3,lid)) && attacker_p1(lid)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_4,eb_5,x_3,h_3,t_3,ka_3,kb_3,lid)) && attacker_p1(ka_3)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_4,eb_5,x_3,h_3,t_3,ka_3,kb_3,lid)) && attacker_p1(kb_3)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_4,eb_5,x_3,h_3,t_3,ka_3,kb_3,lid)) && attacker_p1(lid)) is true.
+   [ok] expected true  · got true  · not (event(A_Activated(h_3,t_3,ia,ib,sk_12)) && attacker_p1(sk_12)) is true.
+   [ok] expected true  · got true  · not (event(B_Activated(h_3,t_3,ia,ib,sk_12)) && attacker_p1(sk_12)) is true.
+   [ok] expected true  · got true  · not (event(A_SentMsg(t_3,m)) && attacker_p1(m)) is true.
+   [ok] expected true  · got true  · not (event(B_SentMsg(t_3,m)) && attacker_p1(m)) is true.
+   result: matches expectations
+
+== v2_tls.pv  (exit 0, 385 s)
+   [ok] expected false · got false · not (event(B_KC(ea_2,eb_2,x_2,hdr(V2,SUITE1,KX_PQ),t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2))) is false.
+   [ok] expected true  · got true  · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(x_2)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(ka_2)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(kb_2)) is true.
+   [ok] expected true  · got true  · not (event(B_KC(ea_2,eb_2,x_2,h_2,t_2,ka_2,kb_2,lid)) && event(InviteCreated(ea_2)) && attacker_p1(lid)) is true.
+   result: matches expectations
+
+== v2_mitm.pv  (exit 0, 4 s)
+   [ok] expected false · got false · not event(A_Verified(h_2,t_2,ia,ib,k)) is false.
+   [ok] expected false · got false · not event(B_Verified(h_2,t_2,ia,ib,k)) is false.
+   [ok] expected false · got false · event(A_SentM6(hdr(V2,SUITE1,KX_PQ),t_2,ia,ib)) ==> event(B_Proceed(hdr(V2,SUITE1,KX_PQ),t_2)) is false.
+   [ok] expected false · got false · event(B_GotM6(hdr(V2,SUITE1,KX_PQ),t_2,ia,ib)) ==> event(A_SentM6(hdr(V2,SUITE1,KX_PQ),t_2,ia,ib)) is false.
+   [ok] expected true  · got true  · event(B_Verified(h_2,t_2,ia,ib,k)) ==> event(A_SentM6(h_2,t_2,ia,ib)) is true.
+   [ok] expected true  · got true  · event(A_Verified(h_2,t_2,ia,ib,k)) ==> event(B_GotM6(h_2,t_2,ia,ib)) is true.
+   result: matches expectations
+
+== v2_e2e.pv  (exit 0, 447 s)
+   [ok] expected false · got false · not event(B_Verified(h_2,t_2,ia,ib,sk_8)) is false.
+   [ok] expected false · got false · not (event(B_SentMsg(t_2,m)) && attacker_p1(m)) is false.
+   [ok] expected true  · got true  · not (event(A_Verified(h_2,t_2,ia,ib,sk_8)) && attacker_p1(sk_8)) is true.
+   [ok] expected true  · got true  · not (event(B_Verified(h_2,t_2,ia,ib,sk_8)) && attacker_p1(sk_8)) is true.
+   result: matches expectations
+
+== v2_cross.pv  (exit 0, 570 s)
+   [ok] expected false · got false · not event(A_Activated(hdr(V1,SUITE1,KX_PQ),t_3,ia,ib,sk_12)) is false.
+   [ok] expected false · got false · not event(B_Activated(hdr(V1,SUITE1,KX_PQ),t_3,ia,ib,sk_12)) is false.
+   [ok] expected true  · got true  · event(A_Activated(hdr(V1,SUITE1,KX_PQ),t_3,ia,ib,sk_12)) ==> event(B_CodeOK(hdr(V1,SUITE1,KX_PQ),t_3)) && event(OwnerA_Confirm(hdr(V1,SUITE1,KX_PQ),t_3)) is true.
+   [ok] expected true  · got true  · event(B_Activated(hdr(V1,SUITE1,KX_PQ),t_3,ia,ib,sk_12)) ==> event(B_CodeOK(hdr(V1,SUITE1,KX_PQ),t_3)) && event(OwnerA_Confirm(hdr(V1,SUITE1,KX_PQ),t_3)) is true.
+   result: matches expectations
+
+== neg_v2_noth.pv  (exit 0, 1 s)
+   [ok] expected false · got false · event(B_Verified(h_2,t_2,ia,ib,k)) ==> event(A_SentM6(h_2,t_2,ia,ib)) is false.
+   [ok] expected false · got false · event(A_Verified(h_2,t_2,ia,ib,k)) ==> event(B_GotM6(h_2,t_2,ia,ib)) is false.
+   result: matches expectations
+
+# ALL SCENARIOS MATCH EXPECTATIONS

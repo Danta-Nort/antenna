@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// The Notification Service Extension (D-164): the app's identifiers and version, and the core linked as a plain
+// static library: unlike the app (`-force_load` in Runner/Core.xcconfig, for Dart's look-ups at run time) the
+// extension calls the core from Swift, so the linker keeps only what `antenna_nse_run` reaches (the store, the
+// mailbox client, the ratchet), not the network stack. What is kept still names iroh's network watcher (through the
+// link state's types), which needs SystemConfiguration and Network.
+#include "../Runner/Ids.xcconfig"
+#include? "../Flutter/Generated.xcconfig"
+ANTENNA_CORE_TARGET = $(PROJECT_DIR)/../../../target
+ANTENNA_CORE_PROFILE = release
+// The App Store profile ios/archive.sh --export signs the extension with (as PROVISIONING_PROFILE_SPECIFIER)
+ANTENNA_APP_STORE_PROFILE = Antenna iOS Notify App Store
+// The core is built for arm64 simulators only (ios/build-core.sh): an x86_64 slice would link without it, and the
+// Swift that calls the core directly (D-164) would not link at all
+EXCLUDED_ARCHS[sdk=iphonesimulator*] = i386 x86_64
+OTHER_LDFLAGS[sdk=iphoneos*] = $(inherited) -framework SystemConfiguration -framework Network -framework Security -lc++ $(ANTENNA_CORE_TARGET)/aarch64-apple-ios/$(ANTENNA_CORE_PROFILE)/libantenna_mobile.a
+OTHER_LDFLAGS[sdk=iphonesimulator*] = $(inherited) -framework SystemConfiguration -framework Network -framework Security -lc++ $(ANTENNA_CORE_TARGET)/aarch64-apple-ios-sim/$(ANTENNA_CORE_PROFILE)/libantenna_mobile.a

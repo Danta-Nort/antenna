@@ -1,0 +1,14 @@
+{
+  "type": "call_servers",
+  "servers": [
+    {
+      "urls": [
+        "turns:relay.example.net:443?transport=tcp"
+      ],
+      "username": "1796900000:demo",
+      "credential": "ZGVtbw==",
+      "expires": 1796900000
+    }
+  ],
+  "policy": "all"
+}

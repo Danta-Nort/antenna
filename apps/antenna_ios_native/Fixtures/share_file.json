@@ -1,0 +1,16 @@
+{
+ "id": "a11ce000000000000000000000000028",
+ "contact": "anna",
+ "link_id": "9f2c4e7a1b3d5f60",
+ "direction": "out",
+ "name": "photo.jpg",
+ "size": 20000,
+ "sender_mime": "image/jpeg",
+ "sender_verdict": "clean",
+ "state": "sent",
+ "blake3": "0000000000000000000000000000000000000000000000000000000000000028",
+ "message_id": "0000000000005028",
+ "created_ms": 1796818800000,
+ "media_kind": "photo",
+ "type": "file"
+}

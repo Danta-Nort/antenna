@@ -1,0 +1,47 @@
+[package]
+name = "antenna-mobile"
+description = "Antenna's core embedded in a phone app: the daemon's node in the app's own process, reached through an in-process control connection over a small C ABI (D-152)"
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+# `staticlib` for the iOS app (linked into the Runner), `cdylib` for the Dart tests on Linux that load the same C ABI
+# (apps/antenna_desktop/test/embedded_core_test.dart), `rlib` for this crate's own tests.
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+antenna-proto = { workspace = true }
+antenna-core = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde_json = { workspace = true }
+zeroize = { workspace = true }
+# A contact's photo in the extension's report (base64), and the device key in hex for the memory probe
+data-encoding = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# The Face ID test signs owner proofs with a software P-256 key as the Secure Enclave key would (D-102)
+aws-lc-rs = { workspace = true }
+# The memory probe (examples/nse_probe.rs): its test mailbox server in a process of its own
+antenna-server = { path = "../antenna-server" }
+
+# The second crate with `unsafe` after antenna-sys (D-152): a C ABI cannot be exported or called into without it.
+# `unsafe_code = "deny"` instead of the root's `forbid`, `#[allow(unsafe_code)]` only on the module `ffi`, every block
+# with its `// SAFETY:`.
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+significant_drop_in_scrutinee = "warn"
+allow_attributes_without_reason = "warn"

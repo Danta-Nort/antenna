@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Android's compatible media transcoding (Android 12 and later) leaves the app's media untouched only for formats it
+     says it supports: every one, so a camera's HEVC and HDR videos arrive as they were recorded (D-159, D-168). -->
+<media-capabilities xmlns:android="http://schemas.android.com/apk/res/android">
+    <format android:name="HEVC" supported="true" />
+    <format android:name="HDR10" supported="true" />
+    <format android:name="HDR10Plus" supported="true" />
+    <format android:name="HLG" supported="true" />
+    <format android:name="DolbyVision" supported="true" />
+</media-capabilities>

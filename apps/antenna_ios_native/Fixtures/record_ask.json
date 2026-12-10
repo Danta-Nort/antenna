@@ -1,0 +1,13 @@
+{
+  "type": "recording",
+  "call": "00112233445566778899aabbccddeeff",
+  "contact": "emily",
+  "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+  "by_me": true,
+  "kinds": [
+    "audio"
+  ],
+  "phase": "asking",
+  "asked_ms": 1796808660000,
+  "until_ms": 1796808720000
+}

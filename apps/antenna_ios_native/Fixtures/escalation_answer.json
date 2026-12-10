@@ -1,0 +1,1 @@
+{"type":"escalation","id":"q1","agent":"claude","to":"owner","question":"Which branch should I release from?","state":"answered","answer":"main","created_ms":3000}

@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# The shipping identity of the native iPhone app without the Share extension (UPGRADE.md, M2; TestFlight: testflight.sh).
+# `xcodegen generate --spec shipping-base.yml` writes AntennaShipping.xcodeproj with everything of project.yml plus the
+# app with the real identity of the Flutter build it replaces (configuration Shipping: bundle `com.stillbyte.antenna`,
+# app group `group.com.stillbyte.antenna`, the Flutter app's icon and launch screen) and its Notification Service
+# Extension `….notify`, compiled from apps/antenna_desktop/ios/AntennaNotify. shipping.yml is this file plus the Share
+# extension `….share`; testflight.sh generates from this one while the share extension has no App Store profile
+# (ANTENNA_SHARE=0).
+include:
+  - project.yml
+name: AntennaShipping
+targets:
+  AntennaShipping:
+    templates: [NativeApp]
+    sources:
+      # The Flutter app's icon (AppIcon) and launch screen (LaunchScreen, with its LaunchImage), from where they are
+      - path: ../antenna_desktop/ios/Runner/Assets.xcassets
+      - path: ../antenna_desktop/ios/Runner/Base.lproj/LaunchScreen.storyboard
+    dependencies:
+      - target: AntennaShippingNotify
+    settings:
+      base:
+        PRODUCT_NAME: Antenna
+        INFOPLIST_KEY_CFBundleDisplayName: Antenna
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
+        INFOPLIST_KEY_UILaunchScreen_Generation: NO
+        # The entitlements the App Store profile carries (Config/AntennaShipping.entitlements); testflight.sh points this
+        # at a copy with its switches applied
+        ANTENNA_SHIPPING_ENTITLEMENTS: Config/AntennaShipping.entitlements
+        CODE_SIGN_ENTITLEMENTS: $(ANTENNA_SHIPPING_ENTITLEMENTS)
+        APS_ENVIRONMENT: production
+        # The profile testflight.sh signs this target with (as PROVISIONING_PROFILE_SPECIFIER); other builds ignore it
+        ANTENNA_APP_STORE_PROFILE: Antenna iOS App Store
+        # The fake core's answers and demo data (Fixtures/) are for tests and previews: not in the shipped app
+        EXCLUDED_SOURCE_FILE_NAMES: ["$(inherited)", "Fixtures"]
+        # AlarmKit (AntennaAlarm.swift) weakly, as the Flutter app links it (Runner/Core.xcconfig); testflight.sh checks
+        OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "AlarmKit"]
+  AntennaShippingNotify:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ../antenna_desktop/ios/AntennaNotify
+        excludes: ["*.xcconfig", "*.entitlements", "Info.plist", "*.h"]
+      - path: ../antenna_desktop/ios/Runner/AntennaShared.swift
+      - path: ../antenna_desktop/ios/Runner/AntennaKeychain.swift
+      - path: ../antenna_desktop/ios/Runner/AntennaAlarm.swift
+    dependencies:
+      - framework: build/AntennaCore.xcframework
+        embed: false
+      - sdk: SystemConfiguration.framework
+      - sdk: Network.framework
+      - sdk: Security.framework
+      - sdk: libc++.tbd
+    settings:
+      base:
+        PRODUCT_NAME: AntennaNotify
+        PRODUCT_BUNDLE_IDENTIFIER: $(ANTENNA_BUNDLE_ID).notify
+        INFOPLIST_FILE: ../antenna_desktop/ios/AntennaNotify/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ../antenna_desktop/ios/AntennaNotify/AntennaNotify.entitlements
+        SWIFT_OBJC_BRIDGING_HEADER: ../antenna_desktop/ios/AntennaNotify/AntennaNotify-Bridging-Header.h
+        FLUTTER_BUILD_NAME: $(MARKETING_VERSION)
+        FLUTTER_BUILD_NUMBER: $(CURRENT_PROJECT_VERSION)
+        ANTENNA_APP_STORE_PROFILE: Antenna iOS Notify App Store
+        OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "AlarmKit"]
+schemes:
+  AntennaShipping:
+    build:
+      targets:
+        AntennaShipping: all
+    run:
+      config: Shipping
+    archive:
+      config: Shipping

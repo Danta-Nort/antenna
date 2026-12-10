@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// The embedded core (D-152): crates/antenna-mobile built as a static library by ios/build-core.sh, linked whole
+// (`-force_load`: the Dart side looks its C ABI up at run time, so the linker must not drop the symbols). The path is
+// the repository's cargo target folder. A static library carries no framework list: the core's network watching
+// (iroh's netwatch, through netdev) needs SystemConfiguration, which the app does not link otherwise.
+#include "Ids.xcconfig"
+ANTENNA_CORE_TARGET = $(PROJECT_DIR)/../../../target
+ANTENNA_CORE_PROFILE = release
+// The App Store profile ios/archive.sh --export signs the app with (as PROVISIONING_PROFILE_SPECIFIER); other builds
+// sign automatically and ignore it
+ANTENNA_APP_STORE_PROFILE = Antenna iOS App Store
+// The app's entitlements (D-171). RunnerLinks.entitlements adds Associated Domains (`applinks:antenna.contact`, iOS
+// universal links); only `ANTENNA_ASSOCIATED_DOMAINS=1 ios/archive.sh` picks it, once the App Store profile has that
+// capability: an entitlement the profile lacks breaks the export
+ANTENNA_RUNNER_ENTITLEMENTS = Runner/Runner.entitlements
+// The core is built for arm64 simulators only (ios/build-core.sh): an x86_64 slice would link without it, and the
+// Swift that calls the core directly (D-164) would not link at all
+EXCLUDED_ARCHS[sdk=iphonesimulator*] = i386 x86_64
+// The core's C ABI that Dart looks up at run time (lib/protocol/src/embedded_core.dart). A release build lost it twice
+// over and the app stopped at a white screen before its first frame: nothing native calls most of it, so dead code
+// stripping may drop it (`-u` makes each function a root the linker keeps), and the archive's strip of all symbols
+// (`strip -D`) empties the executable's export table that dlsym reads (non-global keeps the global symbols, as the
+// extension's own strip does). ios/archive.sh checks the export table of every archive.
+STRIP_STYLE = non-global
+ANTENNA_CORE_ABI =-Wl,-u,_antenna_mobile_start -Wl,-u,_antenna_mobile_open -Wl,-u,_antenna_mobile_write -Wl,-u,_antenna_mobile_close -Wl,-u,_antenna_mobile_free -Wl,-u,_antenna_mobile_stop -Wl,-u,_antenna_mobile_last_error -Wl,-u,_antenna_mobile_device_key -Wl,-u,_antenna_mobile_park -Wl,-u,_antenna_mobile_resume -Wl,-u,_antenna_mobile_group_call_key
+// AlarmKit (AntennaRing.swift, D-174) exists from iOS 26; the app runs from iOS 17, so it is linked weakly (a strong
+// link would stop the app at launch on an older iOS). ios/archive.sh checks the archive's load command
+OTHER_LDFLAGS[sdk=iphoneos*] = $(inherited) -framework SystemConfiguration -weak_framework AlarmKit -force_load $(ANTENNA_CORE_TARGET)/aarch64-apple-ios/$(ANTENNA_CORE_PROFILE)/libantenna_mobile.a $(ANTENNA_CORE_ABI)
+OTHER_LDFLAGS[sdk=iphonesimulator*] = $(inherited) -framework SystemConfiguration -weak_framework AlarmKit -force_load $(ANTENNA_CORE_TARGET)/aarch64-apple-ios-sim/$(ANTENNA_CORE_PROFILE)/libantenna_mobile.a $(ANTENNA_CORE_ABI)

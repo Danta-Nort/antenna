@@ -1,0 +1,109 @@
+{
+ "type": "group_messages",
+ "group_id": "9a",
+ "messages": [
+  {
+   "id": "g1",
+   "author": "m0",
+   "own": true,
+   "ts": 1796788800000,
+   "kind": "event",
+   "event": {
+    "change": "created",
+    "member": "m0",
+    "you": true
+   }
+  },
+  {
+   "id": "g2",
+   "author": "m1",
+   "contact": "Emily Carter",
+   "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+   "own": false,
+   "ts": 1796792400000,
+   "kind": "text",
+   "text": "Welcome, everyone — the draft goes here."
+  },
+  {
+   "id": "g3",
+   "author": "m2",
+   "contact": "Jordan Lee",
+   "link_id": "17aa22bb33cc44dd55ee66ff77008899",
+   "own": false,
+   "ts": 1796792430000,
+   "kind": "text",
+   "text": "Build is green."
+  },
+  {
+   "id": "g5",
+   "author": "m2",
+   "contact": "Jordan Lee",
+   "link_id": "17aa22bb33cc44dd55ee66ff77008899",
+   "own": false,
+   "ts": 1796792500000,
+   "kind": "file",
+   "file_name": "lake.jpg",
+   "file": {
+    "id": "a11ce000000000000000000000000040",
+    "size": 13076,
+    "sender_mime": "image/jpeg",
+    "original": true,
+    "width": 1024,
+    "height": 768,
+    "link_id": "17aa22bb33cc44dd55ee66ff77008899"
+   }
+  },
+  {
+   "id": "g6",
+   "author": "m2",
+   "contact": "Jordan Lee",
+   "link_id": "17aa22bb33cc44dd55ee66ff77008899",
+   "own": false,
+   "ts": 1796792520000,
+   "kind": "file",
+   "file_name": "city.jpg",
+   "file": {
+    "id": "a11ce000000000000000000000000041",
+    "size": 73599,
+    "sender_mime": "image/jpeg",
+    "original": true,
+    "width": 1024,
+    "height": 768,
+    "link_id": "17aa22bb33cc44dd55ee66ff77008899"
+   }
+  },
+  {
+   "id": "g7",
+   "author": "m2",
+   "contact": "Jordan Lee",
+   "link_id": "17aa22bb33cc44dd55ee66ff77008899",
+   "own": false,
+   "ts": 1796792540000,
+   "kind": "file",
+   "file_name": "forest.jpg",
+   "file": {
+    "id": "a11ce000000000000000000000000042",
+    "size": 29388,
+    "sender_mime": "image/jpeg",
+    "original": true,
+    "width": 768,
+    "height": 1024,
+    "link_id": "17aa22bb33cc44dd55ee66ff77008899"
+   }
+  },
+  {
+   "id": "g4",
+   "author": "m0",
+   "own": true,
+   "ts": 1796796000000,
+   "kind": "text",
+   "text": "Thanks both.",
+   "delivery": {
+    "id": "g4",
+    "delivered_to": 2,
+    "recipients": 2,
+    "read_by": 1
+   }
+  }
+ ]
+}

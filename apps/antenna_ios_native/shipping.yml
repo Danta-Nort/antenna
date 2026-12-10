@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# The shipping identity of the native iPhone app (UPGRADE.md, M2): `xcodegen generate --spec shipping.yml` writes
+# AntennaShipping.xcodeproj with everything of shipping-base.yml (project.yml, the app `com.stillbyte.antenna` in
+# configuration Shipping and its Notification Service Extension `….notify`) plus the Share extension `….share` compiled
+# from apps/antenna_desktop/ios/AntennaShare. XcodeGen appends the included file's arrays, so the app depends on both
+# extensions. Kept apart from project.yml so the development build never carries the extensions.
+include:
+  - shipping-base.yml
+targets:
+  AntennaShipping:
+    dependencies:
+      - target: AntennaShippingShare
+  AntennaShippingShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ../antenna_desktop/ios/AntennaShare
+        excludes: ["*.xcconfig", "*.entitlements", "Info.plist", "*.sh"]
+      - path: ../antenna_desktop/ios/Runner/ShareInbox.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/MediaPick.swift
+        group: Shared
+    settings:
+      base:
+        PRODUCT_NAME: AntennaShare
+        PRODUCT_BUNDLE_IDENTIFIER: $(ANTENNA_BUNDLE_ID).share
+        INFOPLIST_FILE: ../antenna_desktop/ios/AntennaShare/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ../antenna_desktop/ios/AntennaShare/AntennaShare.entitlements
+        FLUTTER_BUILD_NAME: $(MARKETING_VERSION)
+        FLUTTER_BUILD_NUMBER: $(CURRENT_PROJECT_VERSION)
+        ANTENNA_APP_STORE_PROFILE: Antenna iOS Share App Store

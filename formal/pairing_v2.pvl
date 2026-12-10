@@ -1,0 +1,291 @@
+(* SPDX-License-Identifier: Apache-2.0 *)
+(* =====================================================================================================
+   Formal model of pairing v2 (docs/proposals/CONTACTS.md §4, §5; PROTOCOL §29): the shared part on top of
+   pairing_v1.pvl (load both: proverif -lib pairing_v1 -lib pairing_v2 SCENARIO.pv; formal/run.sh does that for the
+   v2 scenarios).
+
+   v2 is v1 with steps A7–A9 and B5 replaced. M1–M4, M6–M8, TH, the keys and the libsignal binding are unchanged.
+   - M1 carries v = 2 (v is in psk_mac and in TH as in v1).
+   - No SAS comparison and no owner decision at pairing time: after M4 checks, B sends M5 v2 proceed{mac_B'} with
+     mac_B' = HMAC(K_B, "x/pair/v2/proceed" ‖ TH); A checks it and sends M6 without waiting for its owner.
+   - Both sides store TH with the link. Verification happens later (CONTACTS §5), modelled here after activation
+     (with the TOM6 truncation: after M6):
+       the security code: the owners compare SAS(TH) by voice, in person or on video, in both directions;
+       the QR: one side scans VQ = HKDF("x/pair/v2/verify-salt", TH, "x/pair/v2/verify-qr") from the other's screen.
+     Each side marks the link verified (the events A_Verified, B_Verified) only when the value that came over the
+     owners' channel equals the value computed from its own stored TH.
+   - Cross-version: an inviter with a `link` invite accepts v = 1 (the code flow of pairing_v1.pvl) and v = 2; an
+     inviter with a `code` invite accepts only v = 1. The joiner sends one version per session.
+
+   Abstractions in addition to pairing_v1.pvl (in detail: README.md, "Pairing v2"):
+   - The owners' verification channels (verA, qrA: from owner A's side to the people they talk to; verB, qrB: back)
+     are shared by all of owner A's links and by everyone they talk to, as dictA/matchedA in v1: people do not tell
+     sessions apart; whoever compares, compares with whatever link they opened. Authentic (the attacker cannot insert
+     a value), not secret (every compared value is also given to the attacker), asynchronous, and open for the whole
+     life of the link (the comparison may happen at any time after activation).
+   - The SAS stays the WEAK function of pairing_v1.pvl (grinding with forge_na, forge_nb): the comparison by voice is
+     checked with the 6-digit code, not only with the full TH. VQ is an ordinary hash (32 bytes, no grinding).
+   - The application messages after activation are one fresh secret per side, encrypted under a key derived from the
+     E2E key (Triple Ratchet is not modelled, as in v1).
+   ===================================================================================================== *)
+
+const V2: bitstring.             (* pairing version 2 *)
+const L_PROCEED: bitstring.      (* "x/pair/v2/proceed" *)
+const KIND_LINK, KIND_CODE: bitstring.   (* the invite kind on A: `link` accepts v = 1 and v = 2, `code` only v = 1 *)
+const NOTH, NOVERIFY, TOM6: variant.
+(* NOTH     — negative control (with the TOM6 truncation): the post-hoc check does not compare TH but a value derived
+              from the invite link (E_A, s), that is, the stored state used for verification is not bound to the session.
+   NOVERIFY — NOT a corruption: the owners never verify (the post-hoc check is left out). For the scenarios whose queries
+              do not mention verification; the check only reads and writes the owners' private channels and gives the
+              attacker nothing.
+   TOM6     — NOT a corruption: a truncation after M6. A stops after sending M6, B after checking M6 and pinning the
+              bundle's identity from TH (B8); the post-hoc check runs from there. For the scenarios with the link's secret
+              given to the attacker: there v2 lets the attacker drive A and B through PQXDH (M7) with identity and
+              prekey values of its own (v1 gates M6 behind both owners), and with M7 in the model the correspondence
+              queries did not saturate (README, "Pairing v2"); v2_e2e.pv keeps M7 for the secrecy queries. The check
+              and its correspondences are about TH and the identities in it, which are fixed by M6; M6–M8 themselves
+              are the v1 steps. *)
+
+(* VQ = HKDF(salt "x/pair/v2/verify-salt", ikm TH, info "x/pair/v2/verify-qr", 32): a hash, no grinding *)
+fun vq(thash): bitstring.
+(* only for NOTH: a "TH-typed" value computed from the link alone *)
+fun lnkth(eid, linksecret): thash.
+(* the key of the application messages, derived from the E2E key *)
+fun kmsg(key): key.
+(* the E2E key argument of the Verified events under the TOM6 truncation (no E2E key yet) *)
+const NOKEY: key.
+
+event A_ProceedOK(bitstring, thash).                 (* A checked M5 v2 proceed (v‖SUITE‖KX, TH) *)
+event B_Proceed(bitstring, thash).                   (* B sent M5 v2 proceed *)
+event A_SentMsg(thash, bitstring).                   (* A sent an application message over the activated link *)
+event B_SentMsg(thash, bitstring).                   (* B sent an application message *)
+event A_SentM6(bitstring, thash, G, G).             (* A sent M6 (v‖SUITE‖KX, TH, IK_A, IK_B from TH) *)
+event B_GotM6(bitstring, thash, G, G).               (* B accepted M6 and pinned A's identity (…, IK_A, IK_B) *)
+event A_Verified(bitstring, thash, G, G, key).       (* owner A's comparison matched their stored TH: …, E2E key *)
+event B_Verified(bitstring, thash, G, G, key).       (* owner B's comparison matched their stored TH *)
+
+(* --------------------------------------------------------------------------------------------------
+   The post-hoc check (CONTACTS §5), on one side. st is the stored value the check is computed from: TH, or for the
+   NOTH control a value derived from the link. verA/qrA: from owner A's side, verB/qrB: back.
+   -------------------------------------------------------------------------------------------------- *)
+let A_verify(h: bitstring, t: thash, ia: G, ib: G, sk: key, st: thash,
+             verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  (* the codes are not secret, but the attacker computes them itself: TH is a hash of values it sees or sets (T-null) *)
+  ( out(verA, sasOf(st))                                       (* owner A reads out / shows the security code *)
+  | out(qrA, vq(st))                                           (* owner A shows the QR *)
+  | (in(verB, code: sascode); if code = sasOf(st) then event A_Verified(h, t, ia, ib, sk))   (* "codes match" *)
+  | (in(qrB, q: bitstring); if q = vq(st) then event A_Verified(h, t, ia, ib, sk)) ).        (* A scans B's QR *)
+
+let B_verify(h: bitstring, t: thash, ia: G, ib: G, sk: key, st: thash,
+             verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  ( out(verB, sasOf(st))
+  | out(qrB, vq(st))
+  | (in(verA, code: sascode); if code = sasOf(st) then event B_Verified(h, t, ia, ib, sk))
+  | (in(qrA, q: bitstring); if q = vq(st) then event B_Verified(h, t, ia, ib, sk)) ).
+
+(* --------------------------------------------------------------------------------------------------
+   Side A from M6 on (A10–A12, unchanged from v1), then one application message and, for v2, the post-hoc check.
+   stop (TOM6): A stops after M6 and the check runs from there.
+   -------------------------------------------------------------------------------------------------- *)
+let A_tail2(leakq: bool, verify: bool, stop: bool, h: bitstring, t: thash, ka: key, ikA: exponent, ikB: G, st: thash,
+            verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  new spkA: exponent; new pqskA: kemsk;
+  let IKA = exp(g, ikA) in
+  let SPK = exp(g, spkA) in
+  let PQPK = kempk(pqskA) in
+  (if leakq then (phase 1; out(c, spkA))) |
+  (
+  out(c, (mac(ka, L_OWNER, t), IKA, SPK, sign(ikA, g2b(SPK)), PQPK, sign(ikA, k2b(PQPK))));   (* M6 *)
+  event A_SentM6(h, t, IKA, ikB);
+  if stop then (if verify then A_verify(h, t, IKA, ikB, NOKEY, st, verA, verB, qrA, qrB)) else
+  in(c, (ikbR: G, ekbR: G, ct: bitstring, e7: bitstring));                                   (* M7 *)
+  if ikbR = ikB then
+  let sk = pqxdh(exp(ikbR, spkA), kemdec(pqskA, ct)) in
+  let (=L_INIT, =t) = adec(kinit(sk), (ikbR, IKA), e7) in
+  event A_Activated(h, t, IKA, ikB, sk);                       (* A12: the link and TH are stored *)
+  out(c, aenc(kack(sk), (ikbR, IKA), (L_ACK, t)));             (* M8 *)
+  new mA: bitstring;
+  event A_SentMsg(t, mA);
+  out(c, aenc(kmsg(sk), (IKA, ikbR), mA));
+  if verify then A_verify(h, t, IKA, ikB, sk, st, verA, verB, qrA, qrB)
+  ).
+
+(* --------------------------------------------------------------------------------------------------
+   Side A after the transport: M1–M4 as in v1 (A_core of pairing_v1.pvl), then the v2 or the v1 branch.
+   -------------------------------------------------------------------------------------------------- *)
+let A_core2(v: variant, kind: bitstring, leakq: bool, s: linksecret, ea: eid, eb: eid, x: exporter,
+            ikA: exponent, rootA: bitstring, dictA: channel, matchedA: channel,
+            verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  let pa = party(exp(g, ikA), rootA) in
+  (* A3: M1; a `code` invite refuses v = 2 (abort{"version"}, not a failed attempt) *)
+  in(c, (v1: bitstring, suite1: bitstring, pm: bitstring, cb: bitstring, pb: bitstring, ad: bitstring));
+  if suite1 = SUITE1 && (v1 = V1 || (v1 = V2 && kind = KIND_LINK)) then
+  let body = m1body(v1, suite1, cb, pb, ad) in
+  if pm = pskmac(kpsk(s), x, ea, eb, body) then
+  event A_PskOk(ea, eb, x, body);
+  let party(ikB: G, rootB: bitstring) = pb in
+  new na: nonce;
+  out(c, (pa, na));                                            (* M2 *)
+  in(c, (nb: nonce, kcb: bitstring));                          (* M3 *)
+  if cb = commitB(x, nb) then
+  let h = hdr(v1, suite1, KX_PQ) in
+  let t = th((h, ea, eb, x, cb), na, nb, (pa, pb)) in
+  let p = prk(x, s) in
+  let ka = kA(p, t) in
+  let kb = kB(p, t) in
+  if kcb = mac(kb, L_KC, t) then
+  event A_KC(ea, eb, x, h, t, ka, kb, linkid(p, t));
+  out(c, mac(ka, L_KC, t));                                    (* M4 *)
+  if v = KCONLY then 0 else
+  let st = if v = NOTH then lnkth(ea, s) else t in
+  if v1 = V2 then (
+    (* v2: M5 proceed{mac_B'}; A does not wait for its owner *)
+    in(c, macb: bitstring);
+    if macb = mac(kb, L_PROCEED, t) then
+    event A_ProceedOK(h, t);
+    A_tail2(leakq, v <> NOVERIFY, v = TOM6 || v = NOTH, h, t, ka, ikA, ikB, st, verA, verB, qrA, qrB)
+  ) else (
+    (* v1: A7–A9 as in pairing_v1.pvl (the code read out, M5 code_entered, owner A confirms with the code) *)
+    let code = sasOf(t) in
+    event A_ShowSAS(t, code);
+    out(c, code);
+    ( out(dictA, code)
+    | ( in(c, macb: bitstring);
+        if macb = mac(kb, L_CODE, t) then
+        event A_PeerCodeEntered(t);
+        in(matchedA, heard: sascode);
+        if heard = code then
+        event OwnerA_Confirm(h, t);
+        A_tail2(leakq, false, v = TOM6 || v = NOTH, h, t, ka, ikA, ikB, st, verA, verB, qrA, qrB) ) )
+  ).
+
+(* --------------------------------------------------------------------------------------------------
+   Side B from M6 on (B7–B10, unchanged from v1), then one application message and, for v2, the post-hoc check.
+   stop (TOM6): B stops after checking M6 and the check runs from there.
+   -------------------------------------------------------------------------------------------------- *)
+let B_tail2(leakq: bool, verify: bool, stop: bool, ea: eid, h: bitstring, t: thash, ka: key, ikB: exponent, ikA: G,
+            st: thash, verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  let IKB = exp(g, ikB) in
+  in(c, (maca: bitstring, bik: G, bspk: G, bspksig: bitstring, bpq: kempub, bpqsig: bitstring));   (* M6 *)
+  if maca = mac(ka, L_OWNER, t) then
+  if bik = ikA then                                            (* B8: the identity pinned from TH *)
+  if checksig(bspksig, bik) = g2b(bspk) then
+  if checksig(bpqsig, bik) = k2b(bpq) then
+  event B_GotM6(h, t, bik, IKB);
+  if stop then (if verify then B_verify(h, t, bik, IKB, NOKEY, st, verA, verB, qrA, qrB)) else
+  new ekB: exponent; new r: coins;
+  let EKB = exp(g, ekB) in
+  let sk = pqxdh(exp(bspk, ikB), kemss(bpq, r)) in
+  event B_SentInit(h, t, bik, IKB, sk);
+  (if leakq then (phase 1; out(c, ekB))) |
+  (
+  out(c, (IKB, EKB, kemct(bpq, r), aenc(kinit(sk), (IKB, bik), (L_INIT, t))));   (* M7 *)
+  in(c, e8: bitstring);                                                          (* M8 *)
+  let (=L_ACK, =t) = adec(kack(sk), (IKB, bik), e8) in
+  event B_Activated(h, t, bik, IKB, sk);                       (* B10: the link and TH are stored *)
+  new mB: bitstring;
+  event B_SentMsg(t, mB);
+  out(c, aenc(kmsg(sk), (IKB, bik), mB));
+  if verify then B_verify(h, t, bik, IKB, sk, st, verA, verB, qrA, qrB)
+  ).
+
+(* --------------------------------------------------------------------------------------------------
+   Side B after the transport: M1 with version ver (V1 or V2), M2–M4 as in v1, then the v2 or the v1 branch.
+   -------------------------------------------------------------------------------------------------- *)
+let B_core2(v: variant, ver: bitstring, leakq: bool, s: linksecret, ea: eid, eb: eid, x: exporter,
+            dictA: channel, matchedA: channel, verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  new ikB: exponent; new rootB: bitstring; new adB: bitstring;
+  let IKB = exp(g, ikB) in
+  let pb = party(IKB, rootB) in
+  new nb: nonce;
+  let cb = commitB(x, nb) in
+  let h = hdr(ver, SUITE1, KX_PQ) in
+  let body = m1body(ver, SUITE1, cb, pb, adB) in
+  event B_SentJoin(ea, eb, x, body);
+  (if leakq then (phase 1; out(c, ikB))) |
+  (
+  out(c, (ver, SUITE1, pskmac(kpsk(s), x, ea, eb, body), cb, pb, adB));          (* M1 *)
+  in(c, (pa: bitstring, na: nonce));                                             (* M2 *)
+  let party(ikA: G, rootA: bitstring) = pa in
+  let t = th((h, ea, eb, x, cb), na, nb, (pa, pb)) in
+  let p = prk(x, s) in
+  let ka = kA(p, t) in
+  let kb = kB(p, t) in
+  event B_Reveal(h, t);
+  out(c, (nb, mac(kb, L_KC, t)));                                                (* M3 *)
+  in(c, kca: bitstring);                                                         (* M4 *)
+  if kca = mac(ka, L_KC, t) then
+  event B_KC(ea, eb, x, h, t, ka, kb, linkid(p, t));
+  if v = KCONLY then 0 else
+  let st = if v = NOTH then lnkth(ea, s) else t in
+  if ver = V2 then (
+    (* v2 B5: M5 proceed{mac_B'} right after M4, no code entry *)
+    event B_Proceed(h, t);
+    out(c, mac(kb, L_PROCEED, t));
+    B_tail2(leakq, v <> NOVERIFY, v = TOM6 || v = NOTH, ea, h, t, ka, ikB, ikA, st, verA, verB, qrA, qrB)
+  ) else (
+    (* v1 B5–B6: owner B enters the code read out by owner A; M5 code_entered *)
+    in(dictA, code: sascode);
+    if code = sasOf(t) then
+    event B_CodeOK(h, t);
+    ( out(matchedA, code)
+    | ( out(c, mac(kb, L_CODE, t));
+        B_tail2(leakq, false, v = TOM6 || v = NOTH, ea, h, t, ka, ikB, ikA, st, verA, verB, qrA, qrB) ) )
+  )
+  ).
+
+(* --------------------------------------------------------------------------------------------------
+   Transports, as in pairing_v1.pvl: T-null (TLS compromised) and T-tls (TLS 1.3 intact, the PQ hybrid).
+   -------------------------------------------------------------------------------------------------- *)
+let A_tnull2(v: variant, kind: bitstring, leakq: bool, s: linksecret, ea: eid, dictA: channel, matchedA: channel,
+             verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  new ikA: exponent; new rootA: bitstring;
+  (if leakq then (phase 1; out(c, ikA))) |
+  (
+  in(c, (eb: eid, x: exporter, grp: bitstring));
+  if grp = KX_PQ then
+  A_core2(v, kind, leakq, s, ea, eb, x, ikA, rootA, dictA, matchedA, verA, verB, qrA, qrB)
+  ).
+
+let B_tnull2(v: variant, ver: bitstring, leakq: bool, linkch: channel, dictA: channel, matchedA: channel,
+             verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  in(linkch, (ea: eid, s: linksecret));
+  new eb: eid;
+  event B_Started(eb);
+  out(c, eb);
+  in(c, (x: exporter, grp: bitstring));
+  if grp = KX_PQ then
+  B_core2(v, ver, leakq, s, ea, eb, x, dictA, matchedA, verA, verB, qrA, qrB).
+
+let A_tls2(v: variant, kind: bitstring, leakq: bool, s: linksecret, eka: esk, dictA: channel, matchedA: channel,
+           verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  let ea = epk(eka) in
+  new ikA: exponent; new rootA: bitstring;
+  in(c, (gx: G, kpk: kempub));
+  new y: exponent; new r: coins;
+  let gy = dhct(gx, y) in
+  let kct = kemct(kpk, r) in
+  let tr = (gx, kpk, gy, kct) in
+  out(c, (gy, kct, esign(eka, (tr, SERVER))));
+  in(c, (eb: eid, sigb: bitstring));
+  let (=tr, =ea, =CLIENT) = everify(sigb, eb) in
+  let x = exporterF(hsHybrid(dhss(gx, y), kemss(kpk, r)), tr, ea, eb) in
+  (if leakq then (phase 1; out(c, (y, eka, ikA)))) |
+  A_core2(v, kind, leakq, s, ea, eb, x, ikA, rootA, dictA, matchedA, verA, verB, qrA, qrB).
+
+let B_tls2(v: variant, ver: bitstring, leakq: bool, linkch: channel, dictA: channel, matchedA: channel,
+           verA: channel, verB: channel, qrA: channel, qrB: channel) =
+  in(linkch, (ea: eid, s: linksecret));
+  new ekb: esk;
+  let eb = epk(ekb) in
+  event B_Started(eb);
+  new xb: exponent; new kd: kemsk;
+  let gx = dhpk(xb) in
+  out(c, (gx, kempk(kd)));
+  in(c, (gy: G, kct: bitstring, siga: bitstring));
+  let tr = (gx, kempk(kd), gy, kct) in
+  let (=tr, =SERVER) = everify(siga, ea) in
+  out(c, (eb, esign(ekb, (tr, ea, CLIENT))));
+  let x = exporterF(hsHybrid(dhdec(xb, gy), kemdec(kd, kct)), tr, ea, eb) in
+  (if leakq then (phase 1; out(c, (xb, ekb)))) |
+  B_core2(v, ver, leakq, s, ea, eb, x, dictA, matchedA, verA, verB, qrA, qrB).

@@ -1,0 +1,40 @@
+# Fuzz targets of antenna-server (MAILBOX §15.2): the CBOR bodies of §4.6 and the proof of work of §5.2. Not a
+# workspace member (like spikes/): it has its own [workspace] and lockfile, and builds only with the sanitizer flags of
+# cargo-fuzz. See docs/TROUBLESHOOTING.md "Fuzzing antenna-server" for how to run it.
+[package]
+name = "antenna-server-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+arbitrary = { version = "1", features = ["derive"] }
+antenna-server = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "wire_decode"
+path = "fuzz_targets/wire_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pow_check"
+path = "fuzz_targets/pow_check.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "proxy_header"
+path = "fuzz_targets/proxy_header.rs"
+test = false
+doc = false
+bench = false

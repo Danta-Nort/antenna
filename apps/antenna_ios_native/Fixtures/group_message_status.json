@@ -1,0 +1,25 @@
+{
+ "type": "group_message_status",
+ "group_id": "9a",
+ "id": "abababababababababababababababab",
+ "delivered_to": 2,
+ "recipients": 2,
+ "read_by": 1,
+ "members": [
+  {
+   "member_id": "m1",
+   "contact": "Emily Carter",
+   "link_id": "0b",
+   "state": "read",
+   "at": 1796773800000,
+   "read_at": 1796774100000
+  },
+  {
+   "member_id": "m2",
+   "contact": "Jordan Lee",
+   "link_id": "17",
+   "state": "delivered",
+   "at": 1796773900000
+  }
+ ]
+}

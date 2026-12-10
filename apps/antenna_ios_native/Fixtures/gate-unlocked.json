@@ -1,0 +1,6 @@
+{
+ "state": "unlocked",
+ "pin_status": {"type": "pin_status", "available": true, "pin": true, "password": false, "failures": 0},
+ "pin": "2580",
+ "face_id": {"available": true, "on": false}
+}

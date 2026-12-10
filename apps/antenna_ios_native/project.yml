@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# XcodeGen spec of the native iPhone app: `xcodegen generate` in this folder writes AntennaNative.xcodeproj.
+# The core comes from build/AntennaCore.xcframework (./build-core.sh on the Mac), WebRTC from build/WebRTC.xcframework
+# (./fetch-webrtc.sh). The Flutter Runner's Flutter-free Swift is compiled from where it is (D-237), not copied.
+#
+# AntennaNative (Debug, Release): the development build, `com.stillbyte.antenna.native.dev`, its own app group: it never
+# opens the real app's data. Simulator builds sign ad hoc (`-`), which keeps the app group and the keychain working
+# there. The shipping identity (configuration Shipping) is shipping.yml, which includes this file.
+name: AntennaNative
+options:
+  bundleIdPrefix: com.stillbyte.antenna.native
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+configs:
+  Debug: debug
+  Release: release
+  Shipping: release
+packages:
+  AntennaEar:
+    path: ../AntennaEar
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    MARKETING_VERSION: "0.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    # The core is built for arm64 simulators only (build-core.sh)
+    EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+    ANTENNA_BUNDLE_ID: com.stillbyte.antenna.native.dev
+    ANTENNA_APP_GROUP: group.$(ANTENNA_BUNDLE_ID)
+  configs:
+    Shipping:
+      ANTENNA_BUNDLE_ID: com.stillbyte.antenna
+      DEVELOPMENT_TEAM: ""
+      CODE_SIGN_IDENTITY: "Apple Development"
+targetTemplates:
+  NativeApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: ../antenna_desktop/ios/Runner/AntennaShared.swift
+      - path: ../antenna_desktop/ios/Runner/AntennaKeychain.swift
+      - path: ../antenna_desktop/ios/Runner/AntennaPin.swift
+      - path: ../antenna_desktop/ios/Runner/AntennaPaths.swift
+      - path: ../antenna_desktop/ios/Runner/TouchIDCore.swift
+      - path: ../antenna_desktop/ios/Runner/AntennaPushCore.swift
+      - path: Resources
+      # The Flutter-free Swift of the Flutter app's Runner, compiled here from where it is (media, D-235)
+      - path: ../antenna_desktop/ios/Runner/MediaCopy.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/MediaPick.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/MediaSmaller.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/MediaPrivacy.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/MediaShow.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/MarkupCopy.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/VideoNoteOrientation.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/ShareInbox.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/PasteFiles.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/PhotoStripPicker.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/CameraCapture.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/MediaShowUI.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/VoiceEngine.swift
+        group: Shared
+      - path: ../antenna_desktop/ios/Runner/VideoNoteRecorder.swift
+        group: Shared
+      - path: ../antenna_desktop/assets/avatars/set1
+        buildPhase: resources
+        type: folder
+      - path: Fixtures
+        buildPhase: resources
+        type: folder
+      # Calls: the Flutter-free CallKit, ring and alarm code shared with the Flutter app's Runner
+      - path: ../antenna_desktop/ios/Runner/AntennaCallKit.swift
+      - path: ../antenna_desktop/ios/Runner/AntennaRinger.swift
+      - path: ../antenna_desktop/ios/Runner/AntennaAlarm.swift
+      # The call recording's composer, picture fit and black frames: the Flutter app's Objective-C, Flutter-free
+      - path: ../antenna_desktop/third_party/flutter_webrtc/ios/flutter_webrtc/Sources/flutter_webrtc/AntennaRecordingComposer.m
+        group: Shared
+      - path: ../antenna_desktop/third_party/flutter_webrtc/ios/flutter_webrtc/Sources/flutter_webrtc/AntennaRecordingFit.m
+        group: Shared
+      - path: ../antenna_desktop/third_party/flutter_webrtc/ios/flutter_webrtc/Sources/flutter_webrtc/AntennaRecordingSwitch.m
+        group: Shared
+    dependencies:
+      - framework: build/AntennaCore.xcframework
+        embed: false
+      - sdk: SystemConfiguration.framework
+      - sdk: Network.framework
+      - sdk: Security.framework
+      - sdk: libc++.tbd
+      - package: AntennaEar
+      # The WebRTC SDK the Flutter app ships (pod WebRTC-SDK 150.7871.04), from ./fetch-webrtc.sh
+      - framework: build/WebRTC.xcframework
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(ANTENNA_BUNDLE_ID)
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/App/AntennaNative-Bridging.h
+        CLANG_ENABLE_OBJC_ARC: YES
+        INFOPLIST_FILE: Config/AntennaNative-Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: "Antenna uses the camera to take photos and videos you send, for video calls, and to scan QR codes: to add a contact and to verify their security code."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Antenna uses the microphone for calls, voice messages and the sound of videos you take, only while you call or record."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "With Voice message text turned on in Settings, Antenna shows the words of a voice message while you record it. They are recognised on this iPhone, never on a server."
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Antenna saves the photos and videos you choose to Photos, as they were sent."
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: Config/AntennaNative.entitlements
+targets:
+  AntennaNative:
+    templates: [NativeApp]
+    settings:
+      base:
+        PRODUCT_NAME: AntennaNative
+        INFOPLIST_KEY_CFBundleDisplayName: Antenna Dev
+  AntennaNativeShots:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: AntennaNative
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.stillbyte.antenna.native.dev.shots
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: AntennaNative
+  AntennaNativeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: UnitTests
+      - path: Tests
+    dependencies:
+      - target: AntennaNative
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.stillbyte.antenna.native.dev.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AntennaNative.app/AntennaNative"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  AntennaNative:
+    build:
+      targets:
+        AntennaNative: all
+        AntennaNativeShots: [test]
+        AntennaNativeTests: [test]
+    test:
+      config: Debug
+      targets:
+        - AntennaNativeShots
+        - AntennaNativeTests

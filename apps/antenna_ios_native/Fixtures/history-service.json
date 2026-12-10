@@ -1,0 +1,17 @@
+{
+ "type": "history",
+ "contact": "Emily Carter",
+ "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+ "messages": [
+  {"seq": 1, "id": "000000000000f001", "direction": "in", "kind": "text", "text": "Here is the file", "ts": 1796806800000, "local_ms": 1796806800000, "lamport": 1, "status": "received"},
+  {"seq": 2, "id": "000000000000f002", "direction": "out", "kind": "receipt", "text": "owner accept_file accepted (1)", "ts": 1796806810000, "local_ms": 1796806810000, "lamport": 2, "status": "delivered", "receipt": {"actor": "owner", "action": "accept_file", "decision": "accepted", "refs": []}},
+  {"seq": 3, "id": "000000000000f003", "direction": "in", "kind": "receipt", "text": "claude-backend read_inbox allowed", "ts": 1796806820000, "local_ms": 1796806820000, "lamport": 3, "status": "received", "receipt": {"actor": "claude-backend", "action": "read_inbox", "decision": "allowed", "refs": []}},
+  {"seq": 4, "id": "000000000000f004", "direction": "in", "kind": "receipt", "text": "owner check_file held", "ts": 1796806830000, "local_ms": 1796806830000, "lamport": 4, "status": "received", "receipt": {"actor": "owner", "action": "check_file", "decision": "held", "refs": []}},
+  {"seq": 5, "id": "000000000000f005", "direction": "in", "kind": "wake", "text": "", "ts": 1796806840000, "local_ms": 1796806840000, "lamport": 5, "status": "received", "wake": {"kind": "sos", "rang": false}},
+  {"seq": 6, "id": "000000000000f006", "direction": "out", "kind": "wake", "text": "", "ts": 1796806850000, "local_ms": 1796806850000, "lamport": 6, "status": "delivered", "wake": {"kind": "ok", "ref": "000000000000f005"}},
+  {"seq": 7, "id": "000000000000f007", "direction": "in", "kind": "request", "text": "request: report.pdf", "ts": 1796806860000, "local_ms": 1796806860000, "lamport": 7, "status": "received"},
+  {"seq": 8, "id": "000000000000f008", "direction": "in", "kind": "mystery", "text": "proto internals", "ts": 1796806870000, "local_ms": 1796806870000, "lamport": 8, "status": "received"},
+  {"seq": 9, "id": "000000000000f009", "direction": "out", "kind": "text", "text": "Got it, thanks", "ts": 1796806880000, "local_ms": 1796806880000, "lamport": 9, "status": "delivered"}
+ ],
+ "next_before": null
+}

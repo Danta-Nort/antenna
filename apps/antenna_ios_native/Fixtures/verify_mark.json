@@ -1,0 +1,33 @@
+{
+ "type": "contacts",
+ "contacts": [
+  {
+   "label": "contact-17aa22bb",
+   "link_id": "17aa22bb33cc44dd55ee66ff77008899",
+   "trust": 3,
+   "net_mode": "direct",
+   "role": "inviter",
+   "created_ms": 1796268848706,
+   "peer_endpoint": "",
+   "local_endpoint": "",
+   "local_addrs": [],
+   "e2e": {},
+   "transport": {},
+   "outbox": 0,
+   "failed": 0,
+   "heads": [],
+   "lamport": 0,
+   "presence": "offline",
+   "peer_kind": "human",
+   "agents": [],
+   "unread": 0,
+   "state": "active",
+   "peer_name": "Jordan Lee",
+   "peer_username": "jordan",
+   "closeness": "close",
+   "verified": true,
+   "via": "username",
+   "username": "jordan"
+  }
+ ]
+}

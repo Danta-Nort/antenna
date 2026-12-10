@@ -1,0 +1,67 @@
+(* SPDX-License-Identifier: Apache-2.0 *)
+(* =====================================================================================================
+   pairing v2: the MAIN scenario: the link's secret has NOT leaked (CONTACTS §4).
+   - Transport T-null: TLS is compromised (the attacker sets X and the peers' keys itself, reads and changes everything).
+   - The link reached B over a private channel: the attacker knows E_A, but not s.
+   - Phase 1 ("decrypt later"): a future quantum attacker gets every X25519 scalar of the honest sides (libsignal
+     identity, signed prekey, EK); the ML-KEM secret keys never leak.
+   - The inviter's invites are `link` invites: A accepts v = 1 (the code flow) and v = 2; for every invite one joiner
+     runs either v = 1 or v = 2 (cross-version). Owner A has many invites at once; the human channels are shared.
+   What is checked: agreement on TH (and on v, which is in TH), the secrecy of the session keys, of the E2E key and of
+   the messages, and that a v2 session cannot be taken for a v1 session or back. The post-hoc check is left out
+   (NOVERIFY): none of these queries mentions it, and with the secret undisclosed it has nothing to catch.
+   Run: formal/run.sh pairing_v2   (proverif -lib pairing_v1 -lib pairing_v2 pairing_v2.pv)
+   ===================================================================================================== *)
+
+(* EXPECT false ×2 — sanity checks: an honest v2 run reaches activation on A and on B *)
+query t: thash, ia: G, ib: G, sk: key; event(A_Activated(hdr(V2, SUITE1, KX_PQ), t, ia, ib, sk)).
+query t: thash, ia: G, ib: G, sk: key; event(B_Activated(hdr(V2, SUITE1, KX_PQ), t, ia, ib, sk)).
+
+(* EXPECT true — V2-1. Injective agreement A → B on v‖SUITE‖KX, TH, both identities and the E2E key: A's stored link
+   (TH included) is the link B made with A *)
+query h: bitstring, t: thash, ia: G, ib: G, sk: key;
+  inj-event(A_Activated(h, t, ia, ib, sk)) ==> inj-event(B_SentInit(h, t, ia, ib, sk)).
+(* EXPECT true — V2-1. Injective agreement B → A *)
+query h: bitstring, t: thash, ia: G, ib: G, sk: key;
+  inj-event(B_Activated(h, t, ia, ib, sk)) ==> inj-event(A_Activated(h, t, ia, ib, sk)).
+
+(* EXPECT true — V2-2. Cross-version: A skips its owner (M5 v2) only if B itself ran v2 with the same header and TH *)
+query h: bitstring, t: thash; event(A_ProceedOK(h, t)) ==> event(B_Proceed(h, t)).
+(* EXPECT true — V2-2. Cross-version: a v1 "B entered the code" (M5 v1) on A always comes from a v1 B whose owner entered
+   the code for the same TH: a v2 session (no code) cannot be presented to A as v1 *)
+query h: bitstring, t: thash; event(A_PeerCodeEntered(t)) ==> event(B_CodeOK(h, t)).
+(* EXPECT true — V2-2. psk_mac: A accepted M1 with body b (v, suite, C_B, P_B, addrs) ⇒ B sent exactly that M1 *)
+query ea: eid, eb: eid, x: exporter, b: bitstring; event(A_PskOk(ea, eb, x, b)) ==> event(B_SentJoin(ea, eb, x, b)).
+
+(* EXPECT true ×6 — V2-3. Secrecy of K_A, K_B, link_id on both sides, now and in phase 1 *)
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(A_KC(ea, eb, x, h, t, ka, kb, lid)) && attacker(ka).
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(A_KC(ea, eb, x, h, t, ka, kb, lid)) && attacker(kb).
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(A_KC(ea, eb, x, h, t, ka, kb, lid)) && attacker(lid).
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(B_KC(ea, eb, x, h, t, ka, kb, lid)) && attacker(ka).
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(B_KC(ea, eb, x, h, t, ka, kb, lid)) && attacker(kb).
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(B_KC(ea, eb, x, h, t, ka, kb, lid)) && attacker(lid).
+
+(* EXPECT true ×2 — V2-3. Secrecy of the E2E key (PQXDH) of an activated link, now and in phase 1 *)
+query h: bitstring, t: thash, ia: G, ib: G, sk: key; event(A_Activated(h, t, ia, ib, sk)) && attacker(sk).
+query h: bitstring, t: thash, ia: G, ib: G, sk: key; event(B_Activated(h, t, ia, ib, sk)) && attacker(sk).
+
+(* EXPECT true ×2 — V2-3. Secrecy of the messages sent over an activated link, now and in phase 1 *)
+query t: thash, m: bitstring; event(A_SentMsg(t, m)) && attacker(m).
+query t: thash, m: bitstring; event(B_SentMsg(t, m)) && attacker(m).
+
+process
+  ( !( new dictA: channel; new matchedA: channel;              (* owner A and everyone they talk to *)
+       new verA: channel; new verB: channel; new qrA: channel; new qrB: channel;
+       !( new s: linksecret; new ea: eid; new linkch: channel;
+          event InviteCreated(ea);
+          out(c, ea);                                          (* E_A is not a secret; only B has s *)
+          ( out(linkch, (ea, s))
+          | A_tnull2(NOVERIFY, KIND_LINK, true, s, ea, dictA, matchedA, verA, verB, qrA, qrB)
+          | B_tnull2(NOVERIFY, V2, true, linkch, dictA, matchedA, verA, verB, qrA, qrB)      (* one of the two joiners *)
+          | B_tnull2(NOVERIFY, V1, true, linkch, dictA, matchedA, verA, verB, qrA, qrB) ) ) ) )   (* gets the link *)

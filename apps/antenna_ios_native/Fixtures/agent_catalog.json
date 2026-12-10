@@ -1,0 +1,6 @@
+{"type":"agent_catalog","catalog":{"v":1,
+"categories":[{"id":"dev","title":{"en":"Coding"}},{"id":"life","title":{"en":"Daily life"}}],
+"agents":[
+{"at":"claude_bot","category":"dev","kind":"agent","name":{"en":"Claude"},"line":{"en":"Writes and reviews code"},"icon":"set1/fox","listed":true},
+{"at":"research_pal","category":"life","kind":"agent","name":{"en":"Research Pal"},"line":{"en":"Finds and sums up sources"},"icon":"set1/owl","listed":true}],
+"assistant_factory":"assistant_maker","assistant_prefix":"pa_"}}

@@ -1,0 +1,38 @@
+(* SPDX-License-Identifier: Apache-2.0 *)
+(* =====================================================================================================
+   pairing v2: "TLS 1.3 intact, the link intercepted, a future quantum attacker" (the setting of tls.pv).
+   - Transport T-tls: TLS 1.3 with mutual authentication by the endpoints' Ed25519 keys, the hybrid
+     X25519 + ML-KEM-768 exchange. The pairing records are in the clear (this only strengthens the attacker).
+   - The link is intercepted and can be substituted (the attacker knows E_A and s). The joiners run v = 2.
+   - Phase 1 ("decrypt later"): the X25519 scalars and Ed25519 keys of the honest sides leak; ML-KEM keys never do.
+   - KCONLY truncation, as in tls.pv: the sides stop after key confirmation (A sent M4, B checked it). Up to M4 v2 is v1
+     with v = 2; the full model with honest TLS did not saturate here either (27,000 rules, 10 min, stopped).
+   What is checked: B's session made from a genuine invite (E_A of an honest A). The attacker may know s, but it cannot
+   answer for E_A in TLS, so X and every key derived from it are B's and A's alone, without any comparison. After M4
+   K_A and K_B serve only as MAC keys over TH (M5 proceed, M6), and the E2E key rests on PQXDH with the identity
+   pinned from TH (C8), as in v1. (A's side has no such guarantee: whoever joins first with the leaked link is A's
+   contact, v2_mitm.pv.)
+   ===================================================================================================== *)
+
+(* EXPECT false — sanity check: honest A and B reach key confirmation in v2 (reachable) *)
+query ea: eid, eb: eid, x: exporter, t: thash, ka: key, kb: key, lid: bitstring;
+  event(B_KC(ea, eb, x, hdr(V2, SUITE1, KX_PQ), t, ka, kb, lid)) && event(InviteCreated(ea)).
+
+(* EXPECT true ×4 — X, K_A, K_B, link_id of B's session with a genuine invite are secret, also in phase 1 *)
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(B_KC(ea, eb, x, h, t, ka, kb, lid)) && event(InviteCreated(ea)) && attacker(x).
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(B_KC(ea, eb, x, h, t, ka, kb, lid)) && event(InviteCreated(ea)) && attacker(ka).
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(B_KC(ea, eb, x, h, t, ka, kb, lid)) && event(InviteCreated(ea)) && attacker(kb).
+query ea: eid, eb: eid, x: exporter, h: bitstring, t: thash, ka: key, kb: key, lid: bitstring;
+  event(B_KC(ea, eb, x, h, t, ka, kb, lid)) && event(InviteCreated(ea)) && attacker(lid).
+
+process
+  ( !( new dictA: channel; new matchedA: channel;
+       new verA: channel; new verB: channel; new qrA: channel; new qrB: channel;
+       ( !( new s: linksecret; new eka: esk;
+            event InviteCreated(epk(eka));
+            out(c, (epk(eka), s));                             (* the link is intercepted *)
+            A_tls2(KCONLY, KIND_LINK, true, s, eka, dictA, matchedA, verA, verB, qrA, qrB) )
+       | !B_tls2(KCONLY, V2, true, c, dictA, matchedA, verA, verB, qrA, qrB) ) ) )

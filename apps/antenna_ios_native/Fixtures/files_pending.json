@@ -1,0 +1,186 @@
+{
+ "type": "files",
+ "files": [
+  {
+   "id": "a11ce00000000000000000000000001e",
+   "contact": "anna",
+   "link_id": "9f2c4e7a1b3d5f60",
+   "direction": "in",
+   "name": "IMG_4821.heic",
+   "size": 76301,
+   "sender_mime": "image/heic",
+   "sender_verdict": "clean",
+   "state": "accepted",
+   "blake3": "000000000000000000000000000000000000000000000000000000000000001e",
+   "message_id": "000000000000501e",
+   "created_ms": 1796817780000,
+   "mime": "image/heic",
+   "verdict": "clean",
+   "dest": "inbox",
+   "saved_as": "IMG_4821.heic",
+   "saved_path": "media/photo.heic",
+   "media": {
+    "width": 2016,
+    "height": 1512,
+    "poster": true
+   }
+  },
+  {
+   "id": "a11ce00000000000000000000000001f",
+   "contact": "anna",
+   "link_id": "9f2c4e7a1b3d5f60",
+   "direction": "in",
+   "name": "sunset.jpg",
+   "size": 22050,
+   "sender_mime": "image/jpeg",
+   "sender_verdict": "clean",
+   "state": "checked",
+   "blake3": "000000000000000000000000000000000000000000000000000000000000001f",
+   "message_id": "000000000000501f",
+   "created_ms": 1796817840000,
+   "mime": "image/jpeg",
+   "verdict": "clean",
+   "media": {
+    "width": 1024,
+    "height": 768
+   }
+  },
+  {
+   "id": "a11ce000000000000000000000000020",
+   "contact": "anna",
+   "link_id": "9f2c4e7a1b3d5f60",
+   "direction": "in",
+   "name": "IMG_4822.mp4",
+   "size": 60234,
+   "sender_mime": "video/mp4",
+   "sender_verdict": "clean",
+   "state": "accepted",
+   "blake3": "0000000000000000000000000000000000000000000000000000000000000020",
+   "message_id": "0000000000005020",
+   "created_ms": 1796817900000,
+   "mime": "video/mp4",
+   "verdict": "clean",
+   "dest": "inbox",
+   "saved_path": "media/clip.mp4",
+   "media": {
+    "width": 720,
+    "height": 720,
+    "duration_ms": 1000,
+    "poster": true
+   }
+  },
+  {
+   "id": "a11ce000000000000000000000000021",
+   "contact": "anna",
+   "link_id": "9f2c4e7a1b3d5f60",
+   "direction": "in",
+   "name": "voice-20261209-093400.m4a",
+   "size": 9569,
+   "sender_mime": "audio/mp4",
+   "sender_verdict": "clean",
+   "state": "accepted",
+   "blake3": "0000000000000000000000000000000000000000000000000000000000000021",
+   "message_id": "0000000000005021",
+   "created_ms": 1796818440000,
+   "mime": "audio/mp4",
+   "verdict": "clean",
+   "dest": "inbox",
+   "saved_path": "media/voice.m4a",
+   "media": {
+    "width": 0,
+    "height": 0,
+    "duration_ms": 2000,
+    "waveform": [
+     40,
+     90,
+     160,
+     230,
+     255,
+     210,
+     150,
+     90,
+     60,
+     110,
+     190,
+     240,
+     200,
+     130,
+     70,
+     40
+    ],
+    "transcript": {
+     "text": "Landed! The view from the hotel is even better than the photos.",
+     "lang": "en-US"
+    }
+   }
+  },
+  {
+   "id": "a11ce000000000000000000000000022",
+   "contact": "anna",
+   "link_id": "9f2c4e7a1b3d5f60",
+   "direction": "in",
+   "name": "Itinerary.pdf",
+   "size": 83044,
+   "sender_mime": "application/pdf",
+   "sender_verdict": "clean",
+   "state": "checked",
+   "blake3": "0000000000000000000000000000000000000000000000000000000000000022",
+   "message_id": "0000000000005022",
+   "created_ms": 1796818500000,
+   "mime": "application/pdf",
+   "verdict": "clean"
+  },
+  {
+   "id": "a11ce000000000000000000000000023",
+   "contact": "anna",
+   "link_id": "9f2c4e7a1b3d5f60",
+   "direction": "in",
+   "name": "tickets.zip",
+   "size": 48213,
+   "sender_mime": "application/zip",
+   "sender_verdict": "clean",
+   "state": "offered",
+   "blake3": "0000000000000000000000000000000000000000000000000000000000000023",
+   "message_id": "0000000000005023",
+   "created_ms": 1796818560000,
+   "fetch_on_tap": true
+  },
+  {
+   "id": "a11ce000000000000000000000000024",
+   "contact": "anna",
+   "link_id": "9f2c4e7a1b3d5f60",
+   "direction": "in",
+   "name": "draft-old.docx",
+   "size": 22110,
+   "sender_mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+   "sender_verdict": "clean",
+   "state": "withdrawn",
+   "blake3": "0000000000000000000000000000000000000000000000000000000000000024",
+   "message_id": "0000000000005024",
+   "created_ms": 1796818620000
+  },
+  {
+   "id": "a11ce000000000000000000000000025",
+   "contact": "anna",
+   "link_id": "9f2c4e7a1b3d5f60",
+   "direction": "in",
+   "name": "Setup.dmg",
+   "size": 5242880,
+   "sender_mime": "application/x-apple-diskimage",
+   "sender_verdict": "clean",
+   "state": "checked",
+   "blake3": "0000000000000000000000000000000000000000000000000000000000000025",
+   "message_id": "0000000000005025",
+   "created_ms": 1796818650000,
+   "mime": "application/x-apple-diskimage",
+   "verdict": "clean",
+   "held": {
+    "code": "installer",
+    "message": "This is an installer or disk image. Opening it can install software."
+   },
+   "labels": [
+    "installer"
+   ]
+  }
+ ]
+}

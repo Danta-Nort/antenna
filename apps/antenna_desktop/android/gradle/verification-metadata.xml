@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Gradle's dependency verification for the two binaries the call plugin brings (docs/STACK.md, calls on Android):
+     libwebrtc from Maven Central (its PGP signature checked when it was pinned: key E65BD4351D0FF0EF9C0C15FF3CCBD94F6FC0F446)
+     and audioswitch from jitpack, built from a fixed commit. A changed byte fails the build. Every other group stays
+     as it was (trusted by the regular expression below), so other dependencies need no entry here. -->
+<verification-metadata xmlns="https://schema.gradle.org/dependency-verification"
+                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                       xsi:schemaLocation="https://schema.gradle.org/dependency-verification https://schema.gradle.org/dependency-verification/dependency-verification-1.3.xsd">
+   <configuration>
+      <verify-metadata>true</verify-metadata>
+      <verify-signatures>false</verify-signatures>
+      <trusted-artifacts>
+         <trust group="^(?!io[.]github[.]webrtc-sdk$|com[.]github[.]davidliu$).*$" regex="true"/>
+      </trusted-artifacts>
+   </configuration>
+   <components>
+      <component group="io.github.webrtc-sdk" name="android" version="150.7871.04">
+         <artifact name="android-150.7871.04.aar">
+            <sha256 value="1872dda4e3bf7d6ea6f7c6e11861332081c57081a1e62fc82fab72415c69c84c" origin="Maven Central, its .sha256 and PGP signature checked"/>
+         </artifact>
+         <artifact name="android-150.7871.04.pom">
+            <sha256 value="c511dba5b204f6056530359f1d0a30a431a9c07946dbb73322db5ee4a1d71405" origin="Maven Central, its .sha256 and PGP signature checked"/>
+         </artifact>
+      </component>
+      <component group="com.github.davidliu" name="audioswitch" version="039a35aefab7747c557242fa216c9ea11743b604">
+         <artifact name="audioswitch-039a35aefab7747c557242fa216c9ea11743b604.aar">
+            <sha256 value="c8240221daa9a96d4ea01a4dc6f6f6b10b4903d2a71f9b57f838bdfeb6c3fcbc" origin="jitpack, its .sha1 checked"/>
+         </artifact>
+         <artifact name="audioswitch-039a35aefab7747c557242fa216c9ea11743b604.pom">
+            <sha256 value="b01278803fe0a007591a44143e1919a406c0c529794b13aa30e86a87532095fd" origin="jitpack"/>
+         </artifact>
+      </component>
+   </components>
+</verification-metadata>

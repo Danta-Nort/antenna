@@ -1,0 +1,43 @@
+# A copy of flutter_webrtc 1.6.3 (MIT, flutter-webrtc/flutter-webrtc) with its Android, iOS and macOS platforms only:
+# the `windows`, `linux` and `elinux` platforms are removed from `flutter: plugin: platforms` together with their
+# folders, the shared C++ (`common/cpp`), the example and the dev dependencies. The Linux and Windows builds would
+# otherwise download a prebuilt libwebrtc at configure time without a checksum; each platform comes back with its calls.
+# Android (calls on Android, 2026-12-06): upstream's `android/` without its unit test, its build file trimmed (no
+# buildscript, jitpack only for audioswitch), libwebrtc and audioswitch pinned by SHA-256 in the app's
+# `android/gradle/verification-metadata.xml`. One more change: `captureFrame` (unused by the app) writes to
+# `Directory.systemTemp` instead of path_provider's temporary folder, so the dependency on path_provider (and through
+# it jni and objective_c, with their native build hooks on every platform) is gone. And one addition of Antenna's
+# (AGPL, not upstream): `AntennaLocalRecorder` (ios and macos sources, registered in `registerWithRegistrar:`), the
+# `antenna/recorder` channel that records this device's own camera and microphone for a consented call recording
+# (D-176); and on iOS `AntennaPip` (AGPL, ios sources only, registered there too), the `antenna/pip` channel: Picture in
+# Picture for a video call and the camera in the background (CALLS.md §2.12); and `AntennaSimulatorCamera` (AGPL, ios
+# sources, built for the simulator only), a drawn picture in place of the camera the simulator lacks when the app is
+# started with ANTENNA_SIM_CAMERA=1 (the group call rig). Nothing else differs. Wired in by `dependency_overrides` in
+# the app's pubspec.yaml. See docs/STACK.md.
+name: flutter_webrtc
+description: Flutter WebRTC plugin for iOS/Android/Desktop/Web, based on GoogleWebRTC.
+version: 1.6.3
+homepage: https://github.com/cloudwebrtc/flutter-webrtc
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=1.22.0"
+
+dependencies:
+  collection: ^1.17.0
+  dart_webrtc: ^1.8.0
+  flutter:
+    sdk: flutter
+  logger: ^2.0.2+1
+  web: ^1.0.0
+  webrtc_interface: ^1.5.1
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.cloudwebrtc.webrtc
+        pluginClass: FlutterWebRTCPlugin
+      ios:
+        pluginClass: FlutterWebRTCPlugin
+      macos:
+        pluginClass: FlutterWebRTCPlugin

@@ -1,0 +1,12 @@
+Antenna
+Copyright © 2026 Stillbyte LLC
+
+The application (daemon, CLI, MCP server, desktop and phone apps, server) is licensed under the GNU Affero General
+Public License v3.0 (LICENSE-AGPL-3.0). The protocol crate, the specification, the formats and the formal model are
+licensed under the Apache License 2.0 (LICENSE-APACHE-2.0). Third-party components keep their own licenses, listed in
+REUSE.toml and LICENSES/.
+
+Trademarks
+
+"Antenna" and the Antenna logo are trademarks of Stillbyte LLC. The licenses above cover the code and the documents,
+not the name or the logo: a modified version that you distribute must use a different name and logo.

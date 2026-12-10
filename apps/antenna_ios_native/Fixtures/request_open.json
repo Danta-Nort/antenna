@@ -1,0 +1,16 @@
+{
+ "type": "request_messages",
+ "id": "c84a09757ebaad3d",
+ "messages": [
+  {
+   "id": "a1a1a1a1a1a1a1a1",
+   "text": "Hi! We met at the conference on Friday, I'm the one who asked about the relay.",
+   "ts_ms": 1796772600000
+  },
+  {
+   "id": "b2b2b2b2b2b2b2b2",
+   "text": "Could we talk about the pilot next week?",
+   "ts_ms": 1796772610000
+  }
+ ]
+}

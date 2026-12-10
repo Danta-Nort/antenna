@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The Notification Service Extension's texts (D-164): what a notification says about a message from a contact at
+   trust level 3 or above when the owner lets it show the message; the contact's name is the title. */
+
+/* Nothing more may be shown, or the message could not be read yet (the same text as the push's own). */
+"NEW_MESSAGE" = "Neue Nachricht";
+
+/* The message is a photo. */
+"NOTIFY_PHOTO" = "Foto";
+
+/* The message is a video. */
+"NOTIFY_VIDEO" = "Video";
+
+/* The message is a file of another kind. */
+"NOTIFY_FILE" = "Datei";
+
+/* The contact asks for a file from the owner's shared folder. */
+"NOTIFY_REQUEST" = "Bittet um eine Datei";
+
+/* A family member's wake rang (D-174): the contact's name is %@. */
+"NOTIFY_WAKE" = "%@ ruft dich";
+
+/* A family member's SOS rang: the contact's name is %@. */
+"NOTIFY_SOS" = "%@ braucht Hilfe";
+
+/* A wake rang and the owner's choice hides the name. */
+"NOTIFY_WAKE_ANY" = "Jemand aus deiner Familie ruft dich";
+
+/* An SOS rang and the owner's choice hides the name. */
+"NOTIFY_SOS_ANY" = "Jemand aus deiner Familie braucht Hilfe";
+
+/* A call rings on a phone that slept (D-178): the caller's name is %@. */
+"NOTIFY_CALL" = "%@ ruft an";
+
+/* A call rings and the caller's name may not be shown. */
+"NOTIFY_CALL_ANY" = "Eingehender Anruf";
+
+/* A video call rings: the caller's name is %@. */
+"NOTIFY_CALL_VIDEO" = "%@ ruft per Video an";
+
+/* A video call rings and the caller's name may not be shown. */
+"NOTIFY_CALL_VIDEO_ANY" = "Eingehender Videoanruf";
+
+/* A call that is over or too old to ring: the caller's name is %@. */
+"NOTIFY_MISSED_CALL" = "Verpasster Anruf von %@";
+
+/* A missed call whose caller's name may not be shown. */
+"NOTIFY_MISSED_CALL_ANY" = "Verpasster Anruf";
+
+/* A missed video call: the caller's name is %@. */
+"NOTIFY_MISSED_CALL_VIDEO" = "Verpasster Videoanruf von %@";
+
+/* A missed video call whose caller's name may not be shown. */
+"NOTIFY_MISSED_CALL_VIDEO_ANY" = "Verpasster Videoanruf";
+
+/* The button that stops the alarm of a family member's wake, SOS or call (D-178). */
+"ALARM_STOP" = "Stopp";
+
+/* A voice message (the same words as the chat list's row). */
+"NOTIFY_VOICE" = "Sprachnachricht";
+
+/* A video message, a round video (the same words as the chat list's row, D-213). */
+"NOTIFY_VIDEO_NOTE" = "Videonachricht";
+
+/* A file of another kind: its name is %@ (the chat list's words). */
+"NOTIFY_FILE_NAMED" = "Datei %@";
+
+/* Someone who is not a contact yet wrote: never their name or text (D-184). */
+"NOTIFY_MESSAGE_REQUEST" = "Nachrichtenanfrage";
+
+/* A group message's title: the author's name is %1$@, the group's %2$@. */
+"NOTIFY_IN_GROUP" = "%1$@ in %2$@";
+
+/* A message of a contact's agent: the contact's name is %1$@, the agent's %2$@ (as its chat is called). */
+"NOTIFY_AGENT" = "%1$@ · %2$@";
+
+/* A family member answered a wake with "I'm OK": their name is %@. */
+"NOTIFY_OK" = "%@: Mir geht's gut";
+
+/* "I'm OK" from family, and the owner's choice hides the name. */
+"NOTIFY_OK_ANY" = "Jemand aus Ihrer Familie ist in Ordnung";

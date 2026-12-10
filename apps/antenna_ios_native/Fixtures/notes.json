@@ -1,0 +1,37 @@
+{
+ "type": "notes",
+ "notes": [
+  {
+   "id": "6e6f7465000000000000000000000001",
+   "seq": 1,
+   "ts": 1796700000000,
+   "kind": "text",
+   "text": "Passport number for the visa form: in the blue folder",
+   "synced": 1
+  },
+  {
+   "id": "6e6f7465000000000000000000000002",
+   "seq": 2,
+   "ts": 1796790000000,
+   "kind": "file",
+   "file": {
+    "name": "lease-2027.pdf",
+    "size": 184320,
+    "mime": "application/pdf",
+    "state": "saved"
+   },
+   "from": "MacBook"
+  },
+  {
+   "id": "6e6f7465000000000000000000000003",
+   "seq": 3,
+   "ts": 1796800000000,
+   "kind": "text",
+   "text": "Buy: coffee beans, oat milk, batteries (AA)",
+   "edited_ms": 1796801000000
+  }
+ ],
+ "more": false,
+ "devices": 1,
+ "changes": true
+}

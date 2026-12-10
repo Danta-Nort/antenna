@@ -1,0 +1,25 @@
+[package]
+name = "antenna-groups"
+description = "Group conversations of Antenna on MLS (RFC 9420) through openmls: the group engine the core calls"
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+# MLS (RFC 9420), SPEC §7, §14 (D-153). The crypto provider is named in `src/provider.rs` only: RustCrypto today, the
+# libcrux provider once it builds next to SPQR. openmls_basic_credential is left out: the signer calls the provider's
+# own Ed25519 (`signer.rs`).
+openmls = { workspace = true }
+openmls_rust_crypto = { workspace = true }
+openmls_traits = { workspace = true }
+openmls_memory_storage = { workspace = true }
+
+serde = { workspace = true }
+serde_bytes = { workspace = true }
+ciborium = { workspace = true }
+zeroize = { workspace = true }
+
+[lints]
+workspace = true

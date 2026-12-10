@@ -1,0 +1,76 @@
+{
+  "names": {
+    "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c": "Emily Carter",
+    "17aa22bb33cc44dd55ee66ff77008899": "Jordan Lee",
+    "25d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0": "Ryan Brooks",
+    "29": "Rachel · accounting"
+  },
+  "log": [
+    {
+      "id": "c1000000000000000000000000000000",
+      "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+      "outgoing": false,
+      "video": true,
+      "at_ms": 1796803920000,
+      "answered": true,
+      "reason": "ended",
+      "duration_ms": 754000
+    },
+    {
+      "id": "c2000000000000000000000000000000",
+      "link_id": "17aa22bb33cc44dd55ee66ff77008899",
+      "outgoing": false,
+      "video": false,
+      "at_ms": 1796758800000,
+      "answered": false,
+      "reason": "no_answer"
+    },
+    {
+      "id": "c3000000000000000000000000000000",
+      "link_id": "25d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0",
+      "outgoing": true,
+      "video": false,
+      "at_ms": 1796749500000,
+      "answered": true,
+      "reason": "ended",
+      "duration_ms": 185000
+    },
+    {
+      "id": "c4000000000000000000000000000000",
+      "link_id": "29",
+      "outgoing": true,
+      "video": false,
+      "at_ms": 1796642400000,
+      "answered": false,
+      "reason": "canceled"
+    },
+    {
+      "id": "c5000000000000000000000000000000",
+      "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+      "outgoing": true,
+      "video": true,
+      "at_ms": 1796590920000,
+      "answered": true,
+      "reason": "ended",
+      "duration_ms": 1312000
+    }
+  ],
+  "incoming": {
+    "call": "00112233445566778899aabbccddeeff",
+    "contact": "emily",
+    "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+    "direction": "incoming",
+    "media": "video",
+    "phase": "incoming",
+    "relay_only": false,
+    "started_ms": 0,
+    "offer_sdp": "v=0\r\n"
+  },
+  "ring": {
+    "id": "abababababababababababababababababababababababababababababababab",
+    "contact": "mum",
+    "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+    "kind": "wake",
+    "ts": 1796809200000
+  }
+}

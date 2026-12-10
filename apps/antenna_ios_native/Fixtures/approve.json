@@ -1,0 +1,1 @@
+{"type":"approval","id":"a1","state":"approved","quiet":false,"requester":"claude","contact":"Anna","contact_trust":4,"action":"send_message","reasons":[],"grants":{"read":"none","write":"none","commands":"none","send":"text"},"quote":"","fingerprint":"9f3a-11c2","created_ms":1000,"expires_ms":4102444800000}

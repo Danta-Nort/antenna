@@ -1,0 +1,18 @@
+{
+ "type": "invite_created",
+ "id": "25e6c9b6be0fb773",
+ "link": "https://antenna.contact/#GE3TCMZWHAZTENBR.k3Jd9fQmZp2Lr8Xw.relay.antennachat.com",
+ "link_app": "antenna://pair#GE3TCMZWHAZTENBR.k3Jd9fQmZp2Lr8Xw.relay.antennachat.com",
+ "qr": "HTTPS://ANTENNA.CONTACT/#K7Q2M9X4WT8RZ3PL.8F3A1C9D2E7B",
+ "trust": 2,
+ "label": null,
+ "net_mode": "relay_only",
+ "kind": "qr",
+ "created_ms": 1796774400000,
+ "expires_ms": 4102444800000,
+ "phase": "waiting",
+ "sas": null,
+ "sas_emoji": null,
+ "attempts": 0,
+ "result": null
+}

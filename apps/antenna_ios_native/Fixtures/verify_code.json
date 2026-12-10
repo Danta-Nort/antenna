@@ -1,0 +1,9 @@
+{
+ "type": "verify_code",
+ "contact": "contact-17aa22bb",
+ "verified": false,
+ "via": "username",
+ "sas": "169264",
+ "sas_emoji": "🐱🐘🐼🦁🐘🦄",
+ "qr": "antenna://verify#AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA"
+}

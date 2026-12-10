@@ -1,0 +1,10 @@
+{
+ "type": "history",
+ "contact": "Emily Carter",
+ "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+ "messages": [
+  {"seq": 1, "id": "000000000000c001", "direction": "in", "kind": "text", "text": "Hello from the computer", "ts": 1796806800000, "local_ms": 1796806800000, "lamport": 1, "status": "received"},
+  {"seq": 2, "id": "000000000000c002", "direction": "out", "kind": "text", "text": "Reply from the iPhone", "ts": 1796806860000, "local_ms": 1796806860000, "lamport": 2, "status": "delivered"}
+ ],
+ "next_before": 1
+}

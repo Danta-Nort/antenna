@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["P92D6NS7KX.com.stillbyte.antenna"],
+        "components": [
+          {
+            "/": "/",
+            "#": "?*",
+            "comment": "An invite link: the home page with a non-empty fragment (PROTOCOL §3, D-171). The fragment never reaches this server."
+          }
+        ]
+      }
+    ]
+  }
+}

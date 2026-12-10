@@ -1,0 +1,6 @@
+.build/
+.swiftpm/
+Tests/CodecProbeTests/Resources/
+WebRTC.xcframework/
+Sources/ScalerCheck/*.m
+Sources/ScalerCheck/AntennaFrameScaler.h

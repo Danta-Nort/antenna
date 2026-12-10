@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The app's group (D-164): the core's data folder and the device key in the keychain. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(ANTENNA_APP_GROUP)</string>
+	</array>
+</dict>
+</plist>

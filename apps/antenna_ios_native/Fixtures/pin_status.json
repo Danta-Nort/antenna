@@ -1,0 +1,7 @@
+{
+ "type": "pin_status",
+ "available": true,
+ "pin": true,
+ "password": false,
+ "failures": 0
+}

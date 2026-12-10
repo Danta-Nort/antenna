@@ -1,0 +1,21 @@
+{
+ "type": "pictures",
+ "pictures": [
+  {
+   "drawn": "set1/fox",
+   "updated_ms": 1796268848706
+  },
+  {
+   "contact": "Emily Carter",
+   "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+   "drawn": "set1/rabbit",
+   "updated_ms": 1796268848706
+  },
+  {
+   "contact": "contact-17aa22bb",
+   "link_id": "17aa22bb33cc44dd55ee66ff77008899",
+   "drawn": "set1/bear",
+   "updated_ms": 1796268848706
+  }
+ ]
+}

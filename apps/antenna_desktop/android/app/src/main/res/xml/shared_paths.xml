@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- What Share… may hand to another app (AntennaMedia.share, AntennaRecorder.share): received files, the compatible
+     copies and call recordings (the core's `recordings` folder, D-176) only. The links' and the core's folders are
+     under noBackupFilesDir (no_backup, next to files). -->
+<paths>
+    <files-path name="received" path="../no_backup/Antenna/links/" />
+    <cache-path name="compatible" path="antenna-compatible/" />
+    <files-path name="recordings" path="../no_backup/Antenna/core/recordings/" />
+</paths>

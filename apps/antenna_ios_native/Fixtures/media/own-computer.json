@@ -1,0 +1,27 @@
+{
+ "label": "Studio Mac",
+ "link_id": "c0ffee00c0ffee00c0ffee00c0ffee00",
+ "trust": 5,
+ "net_mode": "direct",
+ "presence": "online",
+ "peer_kind": "mixed",
+ "unread": 0,
+ "file_allow": [
+  "installers"
+ ],
+ "save_dirs": [
+  {
+   "path": "/private/var/mobile/Containers/Data/Application/Antenna/Documents/From Studio Mac"
+  }
+ ],
+ "agents": [
+  {
+   "name": "builder",
+   "state": "active",
+   "since_ms": 1796700000000
+  }
+ ],
+ "state": "active",
+ "verified": true,
+ "via": "qr"
+}

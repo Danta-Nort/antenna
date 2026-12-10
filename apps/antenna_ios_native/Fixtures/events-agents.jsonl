@@ -1,0 +1,7 @@
+{"kind":"approval","approval":{"id":"a3","state":"approved","quiet":false,"requester":"claude","contact":"Anna","contact_trust":4,"action":"send_message","target":"Anna","reasons":[],"grants":{"read":"none","write":"none","commands":"none","send":"text"},"quote":"","fingerprint":"55aa-0b12","created_ms":4500,"expires_ms":4102444800000,"link_id":"c1","decided_by":{"agent":"reviewer","reason":"Anna asked for the new time herself.","at_ms":5000}},"after_ms":300}
+{"kind":"typing","contact":"Claude","link_id":"c4","on":true,"after_ms":800}
+{"kind":"message_stream","contact":"Claude","link_id":"c4","stream_id":"s1","direction":"in","state":"streaming","seq":0,"delta":"Let me look","text_len":11,"activity":"tool:Read","live":true,"after_ms":100}
+{"kind":"message_stream","contact":"Claude","link_id":"c4","stream_id":"s1","direction":"in","state":"streaming","seq":1,"delta":" at the code","text_len":23,"live":true,"after_ms":600}
+{"kind":"message_stream","contact":"Claude","link_id":"c4","stream_id":"s1","direction":"in","state":"final","seq":2,"text_len":23,"live":true,"message_id":"m1","end":"done","after_ms":14000}
+{"kind":"message","contact":"Claude","link_id":"c4","message":{"id":"m1","seq":1,"direction":"in","kind":"text","text":"Let me look at the code","ts":1,"local_ms":1,"lamport":1,"status":"delivered"},"after_ms":1500}
+{"kind":"escalation","id":"q2","agent":"claude","to":"owner","question":"Should I also update the docs?","state":"open","created_ms":4000,"after_ms":300}

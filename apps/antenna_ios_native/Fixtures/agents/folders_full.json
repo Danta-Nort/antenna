@@ -1,0 +1,6 @@
+{"type":"folders","folders":[{"id":"all","builtin":true},{"id":"people","builtin":true},{"id":"agents","builtin":true},
+{"id":"f1","name":"F1","icon":"folder"},{"id":"f2","name":"F2","icon":"folder"},{"id":"f3","name":"F3","icon":"folder"},{"id":"f4","name":"F4","icon":"folder"},{"id":"f5","name":"F5","icon":"folder"},
+{"id":"f6","name":"F6","icon":"folder"},{"id":"f7","name":"F7","icon":"folder"},{"id":"f8","name":"F8","icon":"folder"},{"id":"f9","name":"F9","icon":"folder"},{"id":"f10","name":"F10","icon":"folder"},
+{"id":"f11","name":"F11","icon":"folder"},{"id":"f12","name":"F12","icon":"folder"},{"id":"f13","name":"F13","icon":"folder"},{"id":"f14","name":"F14","icon":"folder"},{"id":"f15","name":"F15","icon":"folder"},
+{"id":"f16","name":"F16","icon":"folder"},{"id":"f17","name":"F17","icon":"folder"},{"id":"f18","name":"F18","icon":"folder"},{"id":"f19","name":"F19","icon":"folder"},{"id":"f20","name":"F20","icon":"folder"}],
+"main":null,"kinds":[]}

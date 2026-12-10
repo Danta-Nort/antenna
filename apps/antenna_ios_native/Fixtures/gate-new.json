@@ -1,0 +1,5 @@
+{
+ "state": "uninitialized",
+ "pin_status": {"type": "pin_status", "available": false, "pin": false, "password": false, "failures": 0},
+ "face_id": {"available": true, "on": false}
+}

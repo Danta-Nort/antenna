@@ -1,0 +1,41 @@
+{
+ "group_id": "9a",
+ "name": "Contract team",
+ "status": "member",
+ "epoch": 4,
+ "sequencer": true,
+ "members": [
+  {
+   "member_id": "m0",
+   "you": true,
+   "sequencer": true,
+   "admin": true,
+   "creator": true
+  },
+  {
+   "member_id": "m1",
+   "contact": "Emily Carter",
+   "link_id": "0b",
+   "you": false,
+   "sequencer": false,
+   "admin": false,
+   "creator": false
+  },
+  {
+   "member_id": "m2",
+   "contact": "Jordan Lee",
+   "link_id": "17",
+   "you": false,
+   "sequencer": false,
+   "admin": false,
+   "creator": false
+  }
+ ],
+ "held": 0,
+ "waiting": 0,
+ "in_mailbox": 0,
+ "admin": true,
+ "muted": false,
+ "blocked": false,
+ "type": "group"
+}

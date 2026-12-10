@@ -1,0 +1,1 @@
+{"type":"mailbox","enabled":false,"servers":["https://sync.antennachat.com/"],"trusted":[],"links":[],"push":{"platform":"apns","gateway":"https://push.antennachat.com/","state":"off","boxes":0}}

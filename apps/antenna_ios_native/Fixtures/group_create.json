@@ -1,0 +1,23 @@
+{
+ "group_id": "9a",
+ "name": "Book club",
+ "status": "member",
+ "epoch": 1,
+ "sequencer": true,
+ "members": [
+  {
+   "member_id": "m0",
+   "you": true,
+   "sequencer": true,
+   "admin": true,
+   "creator": true
+  }
+ ],
+ "held": 0,
+ "waiting": 0,
+ "in_mailbox": 0,
+ "admin": true,
+ "muted": false,
+ "blocked": false,
+ "type": "group"
+}

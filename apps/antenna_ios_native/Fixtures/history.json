@@ -1,0 +1,524 @@
+{
+ "type": "history",
+ "contact": "Emily Carter",
+ "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+ "messages": [
+  {
+   "seq": 1,
+   "id": "000000000000a001",
+   "direction": "in",
+   "kind": "text",
+   "text": "Hi! I'm not on my phone yet — writing from the laptop.",
+   "ts": 1796547600000,
+   "local_ms": 1796547600000,
+   "lamport": 1,
+   "status": "received"
+  },
+  {
+   "seq": 2,
+   "id": "000000000000a002",
+   "direction": "out",
+   "kind": "text",
+   "text": "Great, I see you directly. We checked the code — it matched.",
+   "ts": 1796547640000,
+   "local_ms": 1796547640000,
+   "lamport": 2,
+   "status": "delivered"
+  },
+  {
+   "seq": 3,
+   "id": "000000000000a003",
+   "direction": "in",
+   "kind": "text",
+   "text": "Perfect. Let's keep the contract talk here then.",
+   "ts": 1796547680000,
+   "local_ms": 1796547680000,
+   "lamport": 3,
+   "status": "received"
+  },
+  {
+   "seq": 4,
+   "id": "000000000000a004",
+   "direction": "out",
+   "kind": "text",
+   "text": "Agreed. Sending the first draft tomorrow morning.",
+   "ts": 1796547720000,
+   "local_ms": 1796547720000,
+   "lamport": 4,
+   "status": "delivered"
+  },
+  {
+   "seq": 5,
+   "id": "000000000000a005",
+   "direction": "in",
+   "kind": "text",
+   "text": "Thanks! No rush.",
+   "ts": 1796547760000,
+   "local_ms": 1796547760000,
+   "lamport": 5,
+   "status": "received"
+  },
+  {
+   "seq": 6,
+   "id": "000000000000a006",
+   "direction": "in",
+   "kind": "text",
+   "text": "Morning! Did the courier come?",
+   "ts": 1796634000000,
+   "local_ms": 1796634000000,
+   "lamport": 6,
+   "status": "received"
+  },
+  {
+   "seq": 7,
+   "id": "000000000000a007",
+   "direction": "out",
+   "kind": "text",
+   "text": "Yes, all three boxes.",
+   "ts": 1796634090000,
+   "local_ms": 1796634090000,
+   "lamport": 7,
+   "status": "delivered"
+  },
+  {
+   "seq": 8,
+   "id": "000000000000a008",
+   "direction": "in",
+   "kind": "text",
+   "text": "Great, the last one has the samples.",
+   "ts": 1796634180000,
+   "local_ms": 1796634180000,
+   "lamport": 8,
+   "status": "received"
+  },
+  {
+   "seq": 9,
+   "id": "000000000000a009",
+   "direction": "in",
+   "kind": "text",
+   "text": "I'll open it after lunch.",
+   "ts": 1796634270000,
+   "local_ms": 1796634270000,
+   "lamport": 9,
+   "status": "received"
+  },
+  {
+   "seq": 10,
+   "id": "000000000000a00a",
+   "direction": "out",
+   "kind": "text",
+   "text": "Ok 👍",
+   "ts": 1796634360000,
+   "local_ms": 1796634360000,
+   "lamport": 10,
+   "status": "delivered"
+  },
+  {
+   "seq": 11,
+   "id": "000000000000a00b",
+   "direction": "in",
+   "kind": "text",
+   "text": "Also — the invoice is in the shared folder.",
+   "ts": 1796634450000,
+   "local_ms": 1796634450000,
+   "lamport": 11,
+   "status": "received"
+  },
+  {
+   "seq": 12,
+   "id": "000000000000a00c",
+   "direction": "in",
+   "kind": "text",
+   "text": "Got it.",
+   "ts": 1796634540000,
+   "local_ms": 1796634540000,
+   "lamport": 12,
+   "status": "received"
+  },
+  {
+   "seq": 13,
+   "id": "000000000000a00d",
+   "direction": "out",
+   "kind": "text",
+   "text": "Can you check the totals on page 2?",
+   "ts": 1796634630000,
+   "local_ms": 1796634630000,
+   "lamport": 13,
+   "status": "delivered"
+  },
+  {
+   "seq": 14,
+   "id": "000000000000a00e",
+   "direction": "in",
+   "kind": "text",
+   "text": "Sure, give me 10 minutes.",
+   "ts": 1796634720000,
+   "local_ms": 1796634720000,
+   "lamport": 14,
+   "status": "received"
+  },
+  {
+   "seq": 15,
+   "id": "000000000000a00f",
+   "direction": "in",
+   "kind": "text",
+   "text": "Totals look right. One typo in the address.",
+   "ts": 1796634810000,
+   "local_ms": 1796634810000,
+   "lamport": 15,
+   "status": "received"
+  },
+  {
+   "seq": 16,
+   "id": "000000000000a010",
+   "direction": "out",
+   "kind": "text",
+   "text": "Fixed, thanks!",
+   "ts": 1796634900000,
+   "local_ms": 1796634900000,
+   "lamport": 16,
+   "status": "delivered"
+  },
+  {
+   "seq": 17,
+   "id": "000000000000a011",
+   "direction": "in",
+   "kind": "text",
+   "text": "👌",
+   "ts": 1796634990000,
+   "local_ms": 1796634990000,
+   "lamport": 17,
+   "status": "received"
+  },
+  {
+   "seq": 18,
+   "id": "000000000000a012",
+   "direction": "in",
+   "kind": "text",
+   "text": "Morning! Did the courier come? (2)",
+   "ts": 1796635080000,
+   "local_ms": 1796635080000,
+   "lamport": 18,
+   "status": "received"
+  },
+  {
+   "seq": 19,
+   "id": "000000000000a013",
+   "direction": "out",
+   "kind": "text",
+   "text": "Yes, all three boxes. (2)",
+   "ts": 1796635170000,
+   "local_ms": 1796635170000,
+   "lamport": 19,
+   "status": "delivered"
+  },
+  {
+   "seq": 20,
+   "id": "000000000000a014",
+   "direction": "in",
+   "kind": "text",
+   "text": "Great, the last one has the samples. (2)",
+   "ts": 1796635260000,
+   "local_ms": 1796635260000,
+   "lamport": 20,
+   "status": "received"
+  },
+  {
+   "seq": 21,
+   "id": "000000000000a015",
+   "direction": "in",
+   "kind": "text",
+   "text": "I'll open it after lunch. (2)",
+   "ts": 1796635350000,
+   "local_ms": 1796635350000,
+   "lamport": 21,
+   "status": "received"
+  },
+  {
+   "seq": 22,
+   "id": "000000000000a016",
+   "direction": "out",
+   "kind": "text",
+   "text": "Ok 👍 (2)",
+   "ts": 1796635440000,
+   "local_ms": 1796635440000,
+   "lamport": 22,
+   "status": "delivered"
+  },
+  {
+   "seq": 23,
+   "id": "000000000000a017",
+   "direction": "in",
+   "kind": "text",
+   "text": "Also — the invoice is in the shared folder. (2)",
+   "ts": 1796635530000,
+   "local_ms": 1796635530000,
+   "lamport": 23,
+   "status": "received"
+  },
+  {
+   "seq": 24,
+   "id": "000000000000a018",
+   "direction": "in",
+   "kind": "text",
+   "text": "Got it. (2)",
+   "ts": 1796635620000,
+   "local_ms": 1796635620000,
+   "lamport": 24,
+   "status": "received"
+  },
+  {
+   "seq": 25,
+   "id": "000000000000a019",
+   "direction": "out",
+   "kind": "text",
+   "text": "Can you check the totals on page 2? (2)",
+   "ts": 1796635710000,
+   "local_ms": 1796635710000,
+   "lamport": 25,
+   "status": "delivered"
+  },
+  {
+   "seq": 26,
+   "id": "000000000000a01a",
+   "direction": "in",
+   "kind": "text",
+   "text": "Sure, give me 10 minutes. (2)",
+   "ts": 1796635800000,
+   "local_ms": 1796635800000,
+   "lamport": 26,
+   "status": "received"
+  },
+  {
+   "seq": 27,
+   "id": "000000000000a01b",
+   "direction": "in",
+   "kind": "text",
+   "text": "Totals look right. One typo in the address. (2)",
+   "ts": 1796635890000,
+   "local_ms": 1796635890000,
+   "lamport": 27,
+   "status": "received"
+  },
+  {
+   "seq": 28,
+   "id": "000000000000a01c",
+   "direction": "out",
+   "kind": "text",
+   "text": "Fixed, thanks! (2)",
+   "ts": 1796635980000,
+   "local_ms": 1796635980000,
+   "lamport": 28,
+   "status": "delivered"
+  },
+  {
+   "seq": 29,
+   "id": "000000000000a01d",
+   "direction": "in",
+   "kind": "text",
+   "text": "👌 (2)",
+   "ts": 1796636070000,
+   "local_ms": 1796636070000,
+   "lamport": 29,
+   "status": "received"
+  },
+  {
+   "seq": 30,
+   "id": "000000000000a01e",
+   "direction": "in",
+   "kind": "text",
+   "text": "Here's the schedule for next week: https://example.com/schedule — tell me if Tuesday works.",
+   "ts": 1796720400000,
+   "local_ms": 1796720400000,
+   "lamport": 30,
+   "status": "received"
+  },
+  {
+   "seq": 31,
+   "id": "000000000000a01f",
+   "direction": "out",
+   "kind": "text",
+   "text": "Tuesday works. Wednesday too if needed.",
+   "ts": 1796720460000,
+   "local_ms": 1796720460000,
+   "lamport": 31,
+   "status": "delivered"
+  },
+  {
+   "seq": 32,
+   "id": "000000000000a020",
+   "direction": "in",
+   "kind": "text",
+   "text": "Notes from the call, so nothing gets lost. Point 1: we agreed to keep the scope of section 1 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 2: we agreed to keep the scope of section 2 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 3: we agreed to keep the scope of section 3 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 4: we agreed to keep the scope of section 4 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 5: we agreed to keep the scope of section 5 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 6: we agreed to keep the scope of section 6 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 7: we agreed to keep the scope of section 7 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 8: we agreed to keep the scope of section 8 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 9: we agreed to keep the scope of section 9 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 10: we agreed to keep the scope of section 10 as written, with the edits marked in the margin, and to review it again after the client's comments arrive. Point 11: we agreed to keep the scope of section 11 as written, with the edits marked in the margin, and to review it again after the client's comments arrive.",
+   "ts": 1796720520000,
+   "local_ms": 1796720520000,
+   "lamport": 32,
+   "status": "received"
+  },
+  {
+   "seq": 33,
+   "id": "000000000000a021",
+   "direction": "out",
+   "kind": "text",
+   "text": "Thanks for writing it all down.",
+   "ts": 1796720700000,
+   "local_ms": 1796720700000,
+   "lamport": 33,
+   "status": "delivered",
+   "reply": {
+    "id": "000000000000a020",
+    "snippet": "Notes from the call, so nothing gets lost.",
+    "found": true
+   }
+  },
+  {
+   "seq": 34,
+   "id": "000000000000a022",
+   "direction": "in",
+   "kind": "file",
+   "text": "file: site-photo.jpg (482113 bytes, image/jpeg, blake3 0f1e2d3c4b5a6978)",
+   "ts": 1796720800000,
+   "local_ms": 1796720800000,
+   "lamport": 34,
+   "status": "received"
+  },
+  {
+   "seq": 35,
+   "id": "000000000000a023",
+   "direction": "out",
+   "kind": "text",
+   "text": "Nice light in that one.",
+   "ts": 1796720860000,
+   "local_ms": 1796720860000,
+   "lamport": 35,
+   "status": "delivered",
+   "reactions": [
+    {
+     "emoji": "❤️"
+    }
+   ]
+  },
+  {
+   "seq": 36,
+   "id": "000000000000a024",
+   "direction": "in",
+   "kind": "text",
+   "text": "Forwarding what the architect sent:",
+   "ts": 1796720900000,
+   "local_ms": 1796720900000,
+   "lamport": 36,
+   "status": "received"
+  },
+  {
+   "seq": 37,
+   "id": "000000000000a025",
+   "direction": "in",
+   "kind": "text",
+   "text": "The facade colour stays as in the render; samples on Friday.",
+   "ts": 1796720910000,
+   "local_ms": 1796720910000,
+   "lamport": 37,
+   "status": "received",
+   "forwarded": true
+  },
+  {
+   "seq": 38,
+   "id": "000000000000a026",
+   "direction": "in",
+   "kind": "text",
+   "text": "",
+   "ts": 1796721000000,
+   "local_ms": 1796721000000,
+   "lamport": 38,
+   "status": "received",
+   "deleted": true
+  },
+  {
+   "seq": 39,
+   "id": "000000000000a027",
+   "direction": "in",
+   "kind": "text",
+   "text": "Can you send the draft contract today? I want to go through it before the call.",
+   "ts": 1796803920000,
+   "local_ms": 1796803920000,
+   "lamport": 39,
+   "status": "received"
+  },
+  {
+   "seq": 40,
+   "id": "000000000000a028",
+   "direction": "out",
+   "kind": "text",
+   "text": "Yes, by three. The edits to sections 4 and 7 are already in.",
+   "ts": 1796804040000,
+   "local_ms": 1796804040000,
+   "lamport": 40,
+   "status": "delivered",
+   "read_ms": 1796804400000
+  },
+  {
+   "seq": 41,
+   "id": "000000000000a029",
+   "direction": "out",
+   "kind": "text",
+   "text": "One question: do we keep the payment term at 14 days or make it 30?",
+   "ts": 1796804100000,
+   "local_ms": 1796804100000,
+   "lamport": 41,
+   "status": "delivered",
+   "edited_ms": 1796804160000,
+   "read_ms": 1796804400000
+  },
+  {
+   "seq": 42,
+   "id": "000000000000a02a",
+   "direction": "in",
+   "kind": "text",
+   "text": "Let's do 30, but with a 20% advance. That's easier for them to approve.",
+   "ts": 1796805540000,
+   "local_ms": 1796805540000,
+   "lamport": 42,
+   "status": "received",
+   "reactions": [
+    {
+     "emoji": "👍",
+     "mine": true
+    }
+   ]
+  },
+  {
+   "seq": 43,
+   "id": "000000000000a02b",
+   "direction": "in",
+   "kind": "text",
+   "text": "And ask Jordan to run the build before sending.",
+   "ts": 1796805600000,
+   "local_ms": 1796805600000,
+   "lamport": 43,
+   "status": "received"
+  },
+  {
+   "seq": 44,
+   "id": "000000000000a02c",
+   "direction": "out",
+   "kind": "text",
+   "text": "Will do. Asked him, waiting for his reply.",
+   "ts": 1796806620000,
+   "local_ms": 1796806620000,
+   "lamport": 44,
+   "status": "delivered"
+  },
+  {
+   "seq": 45,
+   "id": "000000000000a02d",
+   "direction": "out",
+   "kind": "text",
+   "text": "Draft attached in the next message.",
+   "ts": 1796806680000,
+   "local_ms": 1796806680000,
+   "lamport": 45,
+   "status": "in_mailbox"
+  }
+ ],
+ "next_before": null
+}

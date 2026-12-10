@@ -1,0 +1,33 @@
+(* SPDX-License-Identifier: Apache-2.0 *)
+(* =====================================================================================================
+   pairing v2 next to v1: the cross-version check with the link's secret given to the attacker.
+   - Transport T-null: TLS is compromised; the link is intercepted and can be substituted.
+   - A's invites are `link` invites: A accepts v = 1 (the code flow) and v = 2. Joiners run v = 1 or v = 2. Owner A has
+     many invites at once and one voice channel for all of them, as in pairing_v1.pv.
+   - The post-hoc check is left out (NOVERIFY): v1 links do not use it, and v2_mitm.pv checks it.
+   The attacker can run v2 with one side and v1 with the other. Expected: a v1 link is still active only after both
+   owners (B entered the code of the same TH, owner A confirmed it), so accepting v2 does not weaken v1 links.
+   ===================================================================================================== *)
+
+(* EXPECT false ×2 — sanity checks: a v1 run reaches activation on A and on B next to v2 *)
+query t: thash, ia: G, ib: G, sk: key; event(A_Activated(hdr(V1, SUITE1, KX_PQ), t, ia, ib, sk)).
+query t: thash, ia: G, ib: G, sk: key; event(B_Activated(hdr(V1, SUITE1, KX_PQ), t, ia, ib, sk)).
+
+(* EXPECT true ×2 — X-1. Cross-version: v1 links keep the v1 rule "both owners" (Q4 of pairing_v1) even though the
+   same inviter also accepts v2 and the attacker can run v2 with one side and v1 with the other *)
+query t: thash, ia: G, ib: G, sk: key;
+  event(A_Activated(hdr(V1, SUITE1, KX_PQ), t, ia, ib, sk)) ==>
+    event(B_CodeOK(hdr(V1, SUITE1, KX_PQ), t)) && event(OwnerA_Confirm(hdr(V1, SUITE1, KX_PQ), t)).
+query t: thash, ia: G, ib: G, sk: key;
+  event(B_Activated(hdr(V1, SUITE1, KX_PQ), t, ia, ib, sk)) ==>
+    event(B_CodeOK(hdr(V1, SUITE1, KX_PQ), t)) && event(OwnerA_Confirm(hdr(V1, SUITE1, KX_PQ), t)).
+
+process
+  ( !( new dictA: channel; new matchedA: channel;              (* owner A and everyone they talk to *)
+       new verA: channel; new verB: channel; new qrA: channel; new qrB: channel;
+       ( !( new s: linksecret; new ea: eid;
+            event InviteCreated(ea);
+            out(c, (ea, s));                                   (* the link is intercepted *)
+            A_tnull2(NOVERIFY, KIND_LINK, false, s, ea, dictA, matchedA, verA, verB, qrA, qrB) )
+       | !B_tnull2(NOVERIFY, V2, false, c, dictA, matchedA, verA, verB, qrA, qrB)   (* B takes the link from the attacker *)
+       | !B_tnull2(NOVERIFY, V1, false, c, dictA, matchedA, verA, verB, qrA, qrB) ) ) )

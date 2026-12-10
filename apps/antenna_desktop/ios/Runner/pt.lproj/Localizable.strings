@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The texts of the push notifications (D-163, MAILBOX §6.4): the gateway sends only these keys, never a sender or a
+   message; iOS shows them in the phone's language. */
+
+/* A message waits in one of this phone's mailboxes. */
+"NEW_MESSAGE" = "Nova mensagem";
+
+/* The push that confirms this phone's registration for notifications (it carries a one-time code for the app). */
+"PUSH_READY" = "As notificações do Antenna estão ativadas";
+
+/* A call's VoIP push read by the app while its node sleeps (D-209): the same texts as the notification extension's. */
+
+/* The message is a photo. */
+"NOTIFY_PHOTO" = "Foto";
+
+/* The message is a video. */
+"NOTIFY_VIDEO" = "Vídeo";
+
+/* The message is a file of another kind. */
+"NOTIFY_FILE" = "Arquivo";
+
+/* The contact asks for a file from the owner's shared folder. */
+"NOTIFY_REQUEST" = "Pede um arquivo";
+
+/* A family member's wake rang (D-174): the contact's name is %@. */
+"NOTIFY_WAKE" = "%@ está te chamando";
+
+/* A family member's SOS rang: the contact's name is %@. */
+"NOTIFY_SOS" = "%@ precisa de ajuda";
+
+/* A wake rang and the owner's choice hides the name. */
+"NOTIFY_WAKE_ANY" = "Alguém da sua família está te chamando";
+
+/* An SOS rang and the owner's choice hides the name. */
+"NOTIFY_SOS_ANY" = "Alguém da sua família precisa de ajuda";
+
+/* A call rings on a phone that slept (D-178): the caller's name is %@. */
+"NOTIFY_CALL" = "%@ está ligando";
+
+/* A call rings and the caller's name may not be shown. */
+"NOTIFY_CALL_ANY" = "Chamada recebida";
+
+/* A video call rings: the caller's name is %@. */
+"NOTIFY_CALL_VIDEO" = "%@ está fazendo uma videochamada";
+
+/* A video call rings and the caller's name may not be shown. */
+"NOTIFY_CALL_VIDEO_ANY" = "Videochamada recebida";
+
+/* A call that is over or too old to ring: the caller's name is %@. */
+"NOTIFY_MISSED_CALL" = "Chamada perdida de %@";
+
+/* A missed call whose caller's name may not be shown. */
+"NOTIFY_MISSED_CALL_ANY" = "Chamada perdida";
+
+/* A missed video call: the caller's name is %@. */
+"NOTIFY_MISSED_CALL_VIDEO" = "Videochamada perdida de %@";
+
+/* A missed video call whose caller's name may not be shown. */
+"NOTIFY_MISSED_CALL_VIDEO_ANY" = "Videochamada perdida";
+
+/* A voice message (the same words as the chat list's row). */
+"NOTIFY_VOICE" = "Mensagem de voz";
+
+/* A video message, a round video (the same words as the chat list's row, D-213). */
+"NOTIFY_VIDEO_NOTE" = "Mensagem de vídeo";
+
+/* A file of another kind: its name is %@ (the chat list's words). */
+"NOTIFY_FILE_NAMED" = "Arquivo %@";
+
+/* Someone who is not a contact yet wrote: never their name or text (D-184). */
+"NOTIFY_MESSAGE_REQUEST" = "Pedido de mensagem";
+
+/* A group message's title: the author's name is %1$@, the group's %2$@. */
+"NOTIFY_IN_GROUP" = "%1$@ em %2$@";
+
+/* A message of a contact's agent: the contact's name is %1$@, the agent's %2$@ (as its chat is called). */
+"NOTIFY_AGENT" = "%1$@ · %2$@";
+
+/* A family member answered a wake with "I'm OK": their name is %@. */
+"NOTIFY_OK" = "%@: Estou bem";
+
+/* "I'm OK" from family, and the owner's choice hides the name. */
+"NOTIFY_OK_ANY" = "Alguém da sua família está bem";

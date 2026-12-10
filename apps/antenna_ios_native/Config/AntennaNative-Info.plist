@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- The native app's Info.plist; the build adds the generated keys (GENERATE_INFOPLIST_FILE). AntennaAppGroup is what
+     the shared AntennaShared.swift reads (the same key as the Flutter Runner's Info.plist), the usage texts are the
+     Flutter app's own, the `antenna` scheme opens invite links (LinkRouter), and INSendMessageIntent lets the Notification
+     Service Extension show a message as from its sender (communication notifications), as in the Flutter Runner. -->
+<plist version="1.0">
+<dict>
+	<key>AntennaApsEnvironment</key>
+	<string>$(APS_ENVIRONMENT)</string>
+	<key>AntennaAppGroup</key>
+	<string>$(ANTENNA_APP_GROUP)</string>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.stillbyte.antenna.invite</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>antenna</string>
+			</array>
+		</dict>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Antenna uses the camera to take photos and videos you send, for video calls, and to scan QR codes: to add a contact and to verify their security code.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Antenna uses the microphone for calls, voice messages and the sound of videos you take, only while you call or record.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Unlock Antenna with Face ID instead of your PIN.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Antenna saves the photos and videos you choose to Photos, as they were sent.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Antenna connects directly to your own computers and contacts on the same network, without a relay.</string>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>Antenna rings like an alarm, even in silent mode, when someone you keep as Family wakes you or sends an SOS.</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>INSendMessageIntent</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>remote-notification</string>
+		<string>voip</string>
+	</array>
+</dict>
+</plist>

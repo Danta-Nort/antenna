@@ -1,0 +1,18 @@
+{
+  "type": "call",
+  "call": "00112233445566778899aabbccddeeff",
+  "contact": "emily",
+  "link_id": "0b3f9a1c5d7e2f4a6b8c0d1e2f3a4b5c",
+  "direction": "incoming",
+  "media": "audio",
+  "phase": "answered",
+  "relay_only": false,
+  "started_ms": 1796808600000,
+  "answered_ms": 1796808600000,
+  "sas_emoji": [
+    "🐬",
+    "🌵",
+    "🎈",
+    "🦊"
+  ]
+}

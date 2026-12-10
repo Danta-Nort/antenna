@@ -1,0 +1,16 @@
+{
+ "id": "a11ce000000000000000000000000023",
+ "contact": "anna",
+ "link_id": "9f2c4e7a1b3d5f60",
+ "direction": "in",
+ "name": "tickets.zip",
+ "size": 48213,
+ "sender_mime": "application/zip",
+ "sender_verdict": "clean",
+ "state": "offered",
+ "blake3": "0000000000000000000000000000000000000000000000000000000000000023",
+ "message_id": "0000000000005023",
+ "created_ms": 1796818560000,
+ "fetch_on_tap": false,
+ "type": "file"
+}

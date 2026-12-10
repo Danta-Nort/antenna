@@ -1,0 +1,17 @@
+{
+ "id": "a11ce000000000000000000000000014",
+ "contact": "anna",
+ "link_id": "9f2c4e7a1b3d5f60",
+ "direction": "out",
+ "name": "report.pdf",
+ "size": 83044,
+ "sender_mime": "application/pdf",
+ "sender_verdict": "clean",
+ "state": "withdrawn",
+ "blake3": "0000000000000000000000000000000000000000000000000000000000000014",
+ "message_id": "0000000000005014",
+ "created_ms": 1796818080000,
+ "saved_path": "media/report.pdf",
+ "withdrawal": "contact_notified",
+ "type": "file"
+}

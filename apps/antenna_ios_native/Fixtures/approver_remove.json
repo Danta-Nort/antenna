@@ -1,0 +1,2 @@
+{"type":"approvers","approvers":[{"agent":"reviewer","agents":null,"kinds":["send_message","share_file"],"created_ms":1000}],
+"answers":[{"approval_id":"x1","action":"send_message","requester":"claude","contact":"Anna","approver":"reviewer","decision":"approved","reason":"fine","summary":"send a message -> Anna","at_ms":2000}]}

@@ -1,0 +1,6 @@
+{
+ "start_failures": ["the core's data folder could not be opened: Permission denied (os error 13)"],
+ "state": "locked",
+ "pin_status": {"type": "pin_status", "available": true, "pin": true, "password": false, "failures": 0},
+ "pin": "2580"
+}

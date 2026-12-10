@@ -1,0 +1,20 @@
+{
+ "id": "a11ce000000000000000000000000022",
+ "contact": "anna",
+ "link_id": "9f2c4e7a1b3d5f60",
+ "direction": "in",
+ "name": "Itinerary.pdf",
+ "size": 83044,
+ "sender_mime": "application/pdf",
+ "sender_verdict": "clean",
+ "state": "accepted",
+ "blake3": "0000000000000000000000000000000000000000000000000000000000000022",
+ "message_id": "0000000000005022",
+ "created_ms": 1796818500000,
+ "mime": "application/pdf",
+ "verdict": "clean",
+ "dest": "inbox",
+ "saved_as": "Itinerary.pdf",
+ "saved_path": "media/report.pdf",
+ "type": "file"
+}

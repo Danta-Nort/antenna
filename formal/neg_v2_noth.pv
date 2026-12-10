@@ -1,0 +1,25 @@
+(* SPDX-License-Identifier: Apache-2.0 *)
+(* =====================================================================================================
+   NEGATIVE CONTROL for v2: the post-hoc check is not bound to the session. Both sides compute the security code and
+   the QR from a value derived from the invite link (E_A, s) instead of the stored TH (variant NOTH, with the TOM6
+   truncation of v2_mitm.pv).
+   The setting is v2_mitm.pv: TLS compromised, the link intercepted and substitutable.
+   Expected: the man in the middle hands B the same link it took from A, both comparisons match, and the sides
+   "verify" two different sessions: M-2 of v2_mitm fails on both sides.
+   ===================================================================================================== *)
+
+(* EXPECT false — M-2 for owner B *)
+query h: bitstring, t: thash, ia: G, ib: G, k: key;
+  event(B_Verified(h, t, ia, ib, k)) ==> event(A_SentM6(h, t, ia, ib)).
+(* EXPECT false — M-2 for owner A *)
+query h: bitstring, t: thash, ia: G, ib: G, k: key;
+  event(A_Verified(h, t, ia, ib, k)) ==> event(B_GotM6(h, t, ia, ib)).
+
+process
+  ( !( new dictA: channel; new matchedA: channel;
+       new verA: channel; new verB: channel; new qrA: channel; new qrB: channel;
+       ( !( new s: linksecret; new ea: eid;
+            event InviteCreated(ea);
+            out(c, (ea, s));                                   (* the link is intercepted *)
+            A_tnull2(NOTH, KIND_LINK, false, s, ea, dictA, matchedA, verA, verB, qrA, qrB) )
+       | !B_tnull2(NOTH, V2, false, c, dictA, matchedA, verA, verB, qrA, qrB) ) ) )

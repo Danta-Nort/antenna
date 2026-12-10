@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// The app's identifiers, shared by the app and its Notification Service Extension (D-164). A development build on the
+// build Mac overrides ANTENNA_BUNDLE_ID (for example `ANTENNA_BUNDLE_ID=com.stillbyte.antenna.dev` on the xcodebuild
+// command line), and the extension's id and the app group follow it.
+ANTENNA_BUNDLE_ID = com.stillbyte.antenna
+ANTENNA_APP_GROUP = group.$(ANTENNA_BUNDLE_ID)
+// The share extension (ios/AntennaShare, T-35) is signed and embedded only with ANTENNA_SHARE=1 (ios/archive.sh, or
+// on an xcodebuild command line), once its App ID and App Store profile exist; 0 builds the app without it.
+ANTENNA_SHARE = 0

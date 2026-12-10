@@ -1,0 +1,1 @@
+{"type":"agents","agents":[{"name":"claude","created_ms":1000,"session":{"agent":"claude","bound_comm":"claude","bound_alive":true,"last_seen_ms":2000,"mcp_processes":1}}]}

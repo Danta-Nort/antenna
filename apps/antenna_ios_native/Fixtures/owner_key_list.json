@@ -1,0 +1,14 @@
+{
+ "type": "owner_keys",
+ "keys": [
+  {
+   "key_id": "a1b2c3d4e5f60718",
+   "label": "touchid@iPhone",
+   "created_ms": 1795608848706,
+   "last_used_ms": 1796805248706,
+   "unlock": true
+  }
+ ],
+ "password_due_ms": 1797586448706,
+ "test_key": false
+}

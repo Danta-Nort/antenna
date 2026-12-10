@@ -1,0 +1,13 @@
+{
+ "type": "linked",
+ "contact": "Sam Rivera",
+ "link_id": "25c498c5652e235b7ee32f691f9a1e32e9de7e9417cfffcc3b49142cb574e01c",
+ "trust": 2,
+ "net_mode": "relay_only",
+ "kx_group": "X25519MLKEM768",
+ "pairing_ms": 640,
+ "pair_version": 2,
+ "via": "qr",
+ "verified": true,
+ "state": "active"
+}

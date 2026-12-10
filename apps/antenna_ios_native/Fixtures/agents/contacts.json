@@ -1,0 +1,7 @@
+{"type":"contacts","contacts":[
+{"label":"Anna","link_id":"c1","trust":4,"username":"anna","closeness":"close","state":"active","unread":2},
+{"label":"Bob","link_id":"c2","trust":3,"username":"bob","state":"active","unread":1},
+{"label":"Max","link_id":"c3","trust":3,"username":"pa_max","state":"active","unread":0},
+{"label":"Claude","link_id":"c4","trust":3,"username":"claude_bot","state":"active","unread":3},
+{"label":"Antenna Support","link_id":"c5","trust":2,"username":"antenna_support","state":"active","unread":0}
+]}

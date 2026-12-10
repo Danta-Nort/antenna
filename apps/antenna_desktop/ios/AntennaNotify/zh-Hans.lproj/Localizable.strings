@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The Notification Service Extension's texts (D-164): what a notification says about a message from a contact at
+   trust level 3 or above when the owner lets it show the message; the contact's name is the title. */
+
+/* Nothing more may be shown, or the message could not be read yet (the same text as the push's own). */
+"NEW_MESSAGE" = "新消息";
+
+/* The message is a photo. */
+"NOTIFY_PHOTO" = "照片";
+
+/* The message is a video. */
+"NOTIFY_VIDEO" = "视频";
+
+/* The message is a file of another kind. */
+"NOTIFY_FILE" = "文件";
+
+/* The contact asks for a file from the owner's shared folder. */
+"NOTIFY_REQUEST" = "请求一个文件";
+
+/* A family member's wake rang (D-174): the contact's name is %@. */
+"NOTIFY_WAKE" = "%@在呼叫你";
+
+/* A family member's SOS rang: the contact's name is %@. */
+"NOTIFY_SOS" = "%@需要帮助";
+
+/* A wake rang and the owner's choice hides the name. */
+"NOTIFY_WAKE_ANY" = "家人在呼叫你";
+
+/* An SOS rang and the owner's choice hides the name. */
+"NOTIFY_SOS_ANY" = "家人需要帮助";
+
+/* A call rings on a phone that slept (D-178): the caller's name is %@. */
+"NOTIFY_CALL" = "%@ 来电";
+
+/* A call rings and the caller's name may not be shown. */
+"NOTIFY_CALL_ANY" = "来电";
+
+/* A video call rings: the caller's name is %@. */
+"NOTIFY_CALL_VIDEO" = "%@ 发起视频通话";
+
+/* A video call rings and the caller's name may not be shown. */
+"NOTIFY_CALL_VIDEO_ANY" = "视频通话来电";
+
+/* A call that is over or too old to ring: the caller's name is %@. */
+"NOTIFY_MISSED_CALL" = "%@ 的未接来电";
+
+/* A missed call whose caller's name may not be shown. */
+"NOTIFY_MISSED_CALL_ANY" = "未接来电";
+
+/* A missed video call: the caller's name is %@. */
+"NOTIFY_MISSED_CALL_VIDEO" = "%@ 的未接视频通话";
+
+/* A missed video call whose caller's name may not be shown. */
+"NOTIFY_MISSED_CALL_VIDEO_ANY" = "未接视频通话";
+
+/* The button that stops the alarm of a family member's wake, SOS or call (D-178). */
+"ALARM_STOP" = "停止";
+
+/* A voice message (the same words as the chat list's row). */
+"NOTIFY_VOICE" = "语音消息";
+
+/* A video message, a round video (the same words as the chat list's row, D-213). */
+"NOTIFY_VIDEO_NOTE" = "视频消息";
+
+/* A file of another kind: its name is %@ (the chat list's words). */
+"NOTIFY_FILE_NAMED" = "文件 %@";
+
+/* Someone who is not a contact yet wrote: never their name or text (D-184). */
+"NOTIFY_MESSAGE_REQUEST" = "消息请求";
+
+/* A group message's title: the author's name is %1$@, the group's %2$@. */
+"NOTIFY_IN_GROUP" = "%2$@中的%1$@";
+
+/* A message of a contact's agent: the contact's name is %1$@, the agent's %2$@ (as its chat is called). */
+"NOTIFY_AGENT" = "%1$@ · %2$@";
+
+/* A family member answered a wake with "I'm OK": their name is %@. */
+"NOTIFY_OK" = "%@：我没事";
+
+/* "I'm OK" from family, and the owner's choice hides the name. */
+"NOTIFY_OK_ANY" = "家人中有人报平安";

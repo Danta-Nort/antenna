@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The share extension's texts (T-35). The source is lib/l10n/app_hi.arb (the shareExt* keys);
+   test/widget/message_words_test.dart checks they match. */
+
+/* Shown while the shared photos and files are copied for the app. */
+"SHARE_PREPARING" = "तैयार हो रहा है…";
+
+/* The app could not be opened from the share sheet; the person opens it to pick the chat. */
+"SHARE_OPEN_APP" = "चैट चुनने के लिए Antenna खोलें।";
+
+/* Nothing that was shared could be read (no photo, video or file). */
+"SHARE_FAILED" = "Antenna साझा की गई चीज़ नहीं पढ़ सका।";
+
+/* The button that closes it. */
+"SHARE_DONE" = "हो गया";

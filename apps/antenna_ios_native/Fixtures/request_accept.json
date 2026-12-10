@@ -1,0 +1,13 @@
+{
+ "type": "linked",
+ "contact": "Maria López",
+ "link_id": "c84a09757ebaad3dbdc07d455da0b62427fff0f874c83fd5d961f5d4503523a1",
+ "trust": 2,
+ "net_mode": "relay_only",
+ "kx_group": "X25519MLKEM768",
+ "pairing_ms": 0,
+ "pair_version": 2,
+ "via": "username",
+ "verified": false,
+ "state": "active"
+}

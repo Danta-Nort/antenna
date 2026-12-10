@@ -1,0 +1,44 @@
+(* SPDX-License-Identifier: Apache-2.0 *)
+(* =====================================================================================================
+   pairing v2: the link's secret IS given to the attacker (CONTACTS §3 item 1, §4, §5).
+   - Transport T-null: TLS is compromised.
+   - The link is intercepted AND can be substituted: the attacker knows E_A and s and can give B any link.
+   - A's invites are `link` invites; the joiners run v = 2 (v1 joiners with the leaked link: v2_cross.pv). Owner A has
+     many invites at once.
+   - After pairing the owners may verify (CONTACTS §5): compare the security code SAS(TH) by voice in either
+     direction, or scan the other's VQ. The channels between the owners are authentic, not secret, shared by all of
+     owner A's links and everyone they talk to; the SAS is weak (grinding), as in pairing_v1.
+   - TOM6 truncation: A stops after sending M6, B after accepting M6 and pinning A's identity from TH; the check runs
+     from there (with M7 in the model these correspondence queries did not saturate; README, "Pairing v2"). The E2E
+     key of a verified link, with M7: v2_e2e.pv.
+   Expected: the man in the middle succeeds in v2 (agreement on TH fails), but whenever a side's post-hoc comparison
+   matches its stored TH, the other side ran the very same session: the same v‖SUITE‖KX, TH and both identities.
+   ===================================================================================================== *)
+
+(* EXPECT false ×2 — sanity checks: a post-hoc verification is reachable on each side *)
+query h: bitstring, t: thash, ia: G, ib: G, k: key; event(A_Verified(h, t, ia, ib, k)).
+query h: bitstring, t: thash, ia: G, ib: G, k: key; event(B_Verified(h, t, ia, ib, k)).
+
+(* EXPECT false — M-1. The MITM: A sent M6 in a v2 session although no B sent M5 proceed for the same TH *)
+query t: thash, ia: G, ib: G;
+  event(A_SentM6(hdr(V2, SUITE1, KX_PQ), t, ia, ib)) ==> event(B_Proceed(hdr(V2, SUITE1, KX_PQ), t)).
+(* EXPECT false — M-1. The same for B: B accepted M6 with an identity A never sent for this TH *)
+query t: thash, ia: G, ib: G;
+  event(B_GotM6(hdr(V2, SUITE1, KX_PQ), t, ia, ib)) ==> event(A_SentM6(hdr(V2, SUITE1, KX_PQ), t, ia, ib)).
+
+(* EXPECT true — M-2. The post-hoc check catches it: if owner B's comparison (the code by voice, or A's QR) matched B's
+   stored TH, then A ran the same session: the same v‖SUITE‖KX, TH and both identities *)
+query h: bitstring, t: thash, ia: G, ib: G, k: key;
+  event(B_Verified(h, t, ia, ib, k)) ==> event(A_SentM6(h, t, ia, ib)).
+(* EXPECT true — M-2. The same for owner A *)
+query h: bitstring, t: thash, ia: G, ib: G, k: key;
+  event(A_Verified(h, t, ia, ib, k)) ==> event(B_GotM6(h, t, ia, ib)).
+
+process
+  ( !( new dictA: channel; new matchedA: channel;              (* owner A and everyone they talk to *)
+       new verA: channel; new verB: channel; new qrA: channel; new qrB: channel;
+       ( !( new s: linksecret; new ea: eid;
+            event InviteCreated(ea);
+            out(c, (ea, s));                                   (* the link is intercepted *)
+            A_tnull2(TOM6, KIND_LINK, false, s, ea, dictA, matchedA, verA, verB, qrA, qrB) )
+       | !B_tnull2(TOM6, V2, false, c, dictA, matchedA, verA, verB, qrA, qrB) ) ) )   (* B takes the link from the attacker *)

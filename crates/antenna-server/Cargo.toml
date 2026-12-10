@@ -1,0 +1,79 @@
+# The Antenna server, stage M1 of docs/MAILBOX.md (D-143): the `mailbox` role (the API of MAILBOX §4.6, the proof of
+# work of §5.2, the quotas and expiry of §4.7) and the `relay` role (iroh-relay). A local test server for now: it
+# listens only on loopback, like the local relay of the integration tests (D-36); the mailbox API speaks TLS 1.3 with
+# X25519MLKEM768 only (D-148), with a self-signed, the operator's or an ACME certificate (D-149).
+# No custom cryptography (SPEC §7, §15): SHA-256 and HMAC-SHA256 are `sha2` and `hmac`, the crates the core uses.
+# License: AGPL-3.0-only, like the daemon, until the maintainer answers MAILBOX Q-M10.
+[package]
+name = "antenna-server"
+description = "Antenna server: offline mailboxes holding only end-to-end encrypted blobs, and an iroh relay (local test build)"
+license = "AGPL-3.0-only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "antenna-server"
+path = "src/main.rs"
+
+[dependencies]
+antenna-proto = { workspace = true }
+# The directory role (D-171): record and deletion signatures checked with `verify_strict`; the version iroh-relay
+# already builds through iroh-base, so no new package
+ed25519-dalek = { workspace = true }
+serde = { workspace = true }
+serde_bytes = { workspace = true }
+serde_json = { workspace = true }
+ciborium = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+rand = { workspace = true }
+sha2 = { workspace = true }
+hmac = { workspace = true }
+rusqlite = { workspace = true }
+# HTTP/1.1 for the mailbox API: the same hyper that iroh-relay serves with, so nothing new enters the build
+hyper = { version = "1.11", features = ["server", "http1"] }
+hyper-util = { version = "0.1.21", features = ["tokio"] }
+http-body-util = "0.1.5"
+# The relay role: the iroh-relay the integration tests already run locally (D-36), the same exact version as iroh
+iroh-relay = { version = "=1.4.1", features = ["server"] }
+# TLS 1.3 with X25519MLKEM768 on the mailbox API (D-148): the rustls and aws-lc-rs of the daemon, tokio-rustls and
+# rcgen (the self-signed certificate) at the versions and features iroh-relay already builds; no new package
+rustls = { workspace = true }
+tokio-rustls = { version = "=0.26.6", default-features = false }
+rcgen = "=0.14.10"
+data-encoding = { workspace = true }
+# ACME for a server with a public name (D-149): the crate and features iroh-relay's `server` feature already builds,
+# with the Mozilla roots it already pulls in for the directory's HTTPS; no new package
+tokio-rustls-acme = "=0.9.1"
+webpki-roots = "=1.0.11"
+futures = { workspace = true }
+# The push role (MAILBOX §6, D-163): handles sealed with the HKDF-SHA256 and ChaCha20-Poly1305 the core already uses
+# (SPEC §14); the APNs provider token signed with ES256 by the aws-lc-rs of the owner keys (D-102); HTTP/2 to Apple
+# through the reqwest the core already builds (its `http2` feature adds an edge to `h2`, already in the tree through
+# hyper), and HTTP/1.1 to a gateway elsewhere. No new package.
+hkdf = { workspace = true }
+chacha20poly1305 = { workspace = true }
+zeroize = { workspace = true }
+aws-lc-rs = { workspace = true }
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls-no-provider", "http2"] }
+# UnifiedPush wakes (D-169, experimental): RFC 8291 encryption from an existing crate, no cryptography of our own
+web-push-native = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# The binary's TLS checked from a real client: TLS 1.3 and X25519MLKEM768 only, the pin it prints (D-148)
+tokio-rustls = { version = "=0.26.6", default-features = false }
+hyper = { version = "1.11", features = ["client", "http1", "http2", "server"] }
+# A fake APNs over HTTP/2 without TLS on loopback (D-163)
+hyper-util = { version = "0.1.21", features = ["tokio", "server", "http2"] }
+
+# The connections test raises its own open-file limit (macOS starts tests at 256); rustix has no `process` on Windows
+[target.'cfg(unix)'.dev-dependencies]
+rustix = { workspace = true }
+
+[lints]
+workspace = true

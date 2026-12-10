@@ -1,0 +1,8 @@
+{
+ "type": "username_lookup",
+ "username": "maria_lopez",
+ "found": true,
+ "display": "Maria López",
+ "kind": "person",
+ "drawn": "set1/cat"
+}

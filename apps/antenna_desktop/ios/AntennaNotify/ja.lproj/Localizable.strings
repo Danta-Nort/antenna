@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The Notification Service Extension's texts (D-164): what a notification says about a message from a contact at
+   trust level 3 or above when the owner lets it show the message; the contact's name is the title. */
+
+/* Nothing more may be shown, or the message could not be read yet (the same text as the push's own). */
+"NEW_MESSAGE" = "新しいメッセージ";
+
+/* The message is a photo. */
+"NOTIFY_PHOTO" = "写真";
+
+/* The message is a video. */
+"NOTIFY_VIDEO" = "ビデオ";
+
+/* The message is a file of another kind. */
+"NOTIFY_FILE" = "ファイル";
+
+/* The contact asks for a file from the owner's shared folder. */
+"NOTIFY_REQUEST" = "ファイルをリクエストしています";
+
+/* A family member's wake rang (D-174): the contact's name is %@. */
+"NOTIFY_WAKE" = "%@があなたを呼んでいます";
+
+/* A family member's SOS rang: the contact's name is %@. */
+"NOTIFY_SOS" = "%@が助けを求めています";
+
+/* A wake rang and the owner's choice hides the name. */
+"NOTIFY_WAKE_ANY" = "家族の誰かがあなたを呼んでいます";
+
+/* An SOS rang and the owner's choice hides the name. */
+"NOTIFY_SOS_ANY" = "家族の誰かが助けを求めています";
+
+/* A call rings on a phone that slept (D-178): the caller's name is %@. */
+"NOTIFY_CALL" = "%@さんから着信";
+
+/* A call rings and the caller's name may not be shown. */
+"NOTIFY_CALL_ANY" = "着信";
+
+/* A video call rings: the caller's name is %@. */
+"NOTIFY_CALL_VIDEO" = "%@さんからビデオ通話";
+
+/* A video call rings and the caller's name may not be shown. */
+"NOTIFY_CALL_VIDEO_ANY" = "ビデオ通話の着信";
+
+/* A call that is over or too old to ring: the caller's name is %@. */
+"NOTIFY_MISSED_CALL" = "%@さんからの不在着信";
+
+/* A missed call whose caller's name may not be shown. */
+"NOTIFY_MISSED_CALL_ANY" = "不在着信";
+
+/* A missed video call: the caller's name is %@. */
+"NOTIFY_MISSED_CALL_VIDEO" = "%@さんからの不在ビデオ通話";
+
+/* A missed video call whose caller's name may not be shown. */
+"NOTIFY_MISSED_CALL_VIDEO_ANY" = "不在ビデオ通話";
+
+/* The button that stops the alarm of a family member's wake, SOS or call (D-178). */
+"ALARM_STOP" = "停止";
+
+/* A voice message (the same words as the chat list's row). */
+"NOTIFY_VOICE" = "音声メッセージ";
+
+/* A video message, a round video (the same words as the chat list's row, D-213). */
+"NOTIFY_VIDEO_NOTE" = "ビデオメッセージ";
+
+/* A file of another kind: its name is %@ (the chat list's words). */
+"NOTIFY_FILE_NAMED" = "ファイル %@";
+
+/* Someone who is not a contact yet wrote: never their name or text (D-184). */
+"NOTIFY_MESSAGE_REQUEST" = "メッセージリクエスト";
+
+/* A group message's title: the author's name is %1$@, the group's %2$@. */
+"NOTIFY_IN_GROUP" = "%2$@の%1$@";
+
+/* A message of a contact's agent: the contact's name is %1$@, the agent's %2$@ (as its chat is called). */
+"NOTIFY_AGENT" = "%1$@ · %2$@";
+
+/* A family member answered a wake with "I'm OK": their name is %@. */
+"NOTIFY_OK" = "%@: 大丈夫です";
+
+/* "I'm OK" from family, and the owner's choice hides the name. */
+"NOTIFY_OK_ANY" = "家族の誰かが無事です";

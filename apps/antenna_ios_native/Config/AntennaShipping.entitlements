@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- The shipping identity: the entitlements the App Store profile of `com.stillbyte.antenna` carries, as the Flutter
+     build's TestFlight builds were signed (apps/antenna_desktop/ios/archive.sh with ANTENNA_COMMUNICATION=1): APNs, the
+     app group shared with the Notification Service Extension and the Share extension (the core's data folder, the device
+     key), Time Sensitive Notifications (a family member's wake, messages of Close and Family contacts, D-174) and
+     Communication Notifications (a message shows as from its sender, AntennaNotify/NotificationService.swift).
+     testflight.sh drops the last two with ANTENNA_TIME_SENSITIVE=0 / ANTENNA_COMMUNICATION=0 and adds the invite site's
+     universal links (`applinks:antenna.contact`, D-171) with ANTENNA_ASSOCIATED_DOMAINS=1, once the profile has them:
+     an entitlement the profile lacks breaks the export. -->
+<plist version="1.0">
+<dict>
+	<key>aps-environment</key>
+	<string>$(APS_ENVIRONMENT)</string>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(ANTENNA_APP_GROUP)</string>
+	</array>
+	<key>com.apple.developer.usernotifications.time-sensitive</key>
+	<true/>
+	<key>com.apple.developer.usernotifications.communication</key>
+	<true/>
+</dict>
+</plist>

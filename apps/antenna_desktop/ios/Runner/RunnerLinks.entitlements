@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- APNs (D-163): `development` for Debug and Profile builds, `production` for Release (TestFlight). The build
+	     setting APS_ENVIRONMENT is set per configuration in project.pbxproj and also goes into Info.plist
+	     (AntennaApsEnvironment), so the app tells the core which APNs environment its token belongs to. -->
+	<key>aps-environment</key>
+	<string>$(APS_ENVIRONMENT)</string>
+	<!-- The app group shared with the Notification Service Extension (D-164): the core's data folder and, as a keychain
+	     access group, the device key. ANTENNA_APP_GROUP is set in Runner/Ids.xcconfig. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(ANTENNA_APP_GROUP)</string>
+	</array>
+	<!-- Universal links (D-171, CONTACTS §9): https://antenna.contact/#<invite> opens the app. The site serves
+	     /.well-known/apple-app-site-association for this app's ID. Used only by `ANTENNA_ASSOCIATED_DOMAINS=1
+	     ios/archive.sh` (Runner/Core.xcconfig): keep the rest of this file the same as Runner.entitlements. -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:antenna.contact</string>
+	</array>
+</dict>
+</plist>

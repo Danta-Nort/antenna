@@ -1,0 +1,14 @@
+{
+ "type": "note",
+ "id": "6e6f7465303030303030303030303035",
+ "seq": 5,
+ "ts": 1796808900000,
+ "kind": "file",
+ "file": {
+  "name": "IMG_0412.heic",
+  "size": 2457600,
+  "mime": "image/heic",
+  "state": "saved"
+ },
+ "synced": 1
+}

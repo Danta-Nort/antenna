@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// The share extension (T-35): the app's identifiers and version, nothing of the core (the extension only copies what
+// was shared into the app group's inbox, ShareInbox.swift). It is built with the app but signed and embedded only when
+// ANTENNA_SHARE is 1 (ios/archive.sh `ANTENNA_SHARE=1`, or `ANTENNA_SHARE=1` on an xcodebuild command line), once
+// the App ID `$(ANTENNA_BUNDLE_ID).share` with the app group and its App Store profile exist. Without it, nothing is
+// signed here and the app is exactly the app without the extension (Runner's "Embed Share Extension" phase skips it).
+#include "../Runner/Ids.xcconfig"
+#include? "../Flutter/Generated.xcconfig"
+// The App Store profile ios/archive.sh --export signs the extension with (as PROVISIONING_PROFILE_SPECIFIER)
+ANTENNA_APP_STORE_PROFILE = Antenna iOS Share App Store
+ANTENNA_SHARE_SIGNING_0 = NO
+ANTENNA_SHARE_SIGNING_1 = YES
+CODE_SIGNING_ALLOWED = $(ANTENNA_SHARE_SIGNING_$(ANTENNA_SHARE))

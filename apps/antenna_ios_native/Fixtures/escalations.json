@@ -1,0 +1,1 @@
+{"type":"escalations","escalations":[{"id":"q1","agent":"claude","to":"owner","question":"Which branch should I release from?","state":"open","created_ms":3000,"read_from":[{"contact":"Anna","level":4,"at_ms":2500}]}]}
